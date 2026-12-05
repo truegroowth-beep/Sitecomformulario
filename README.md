@@ -1,6 +1,6 @@
-# True Growth — Landing Page PRV™️
+# True Growth — Landing Page PRV™
 
-Landing page institucional e formulário de diagnóstico comercial da **True Growth**, estruturada em torno do método **PRV™️ (Processo, Resultado e Vendas)** para empresas com faturamento a partir de `100k+/mês`.
+Landing page institucional e formulário de diagnóstico comercial da **True Growth**, estruturada em torno do método **PRV™ (Previsibilidade, Receita e Validação)** para empresas com faturamento a partir de `100k+/mês`.
 
 - **Produção atual:** https://sitecomformulario-gold.vercel.app
 - **Repositório:** https://github.com/truegroowth-beep/Sitecomformulario
@@ -49,7 +49,7 @@ Depois acesse `http://localhost:8080`.
 ## Documentação
 
 - **[`AGENTS.md`](AGENTS.md)** — Regras permanentes para agentes e contribuidores (branches, segurança, banco de dados, aprovação e testes).
-- **[`docs/PROJECT.md`](docs/PROJECT.md)** — Objetivo do site, posicionamento True Growth / PRV™️, público-alvo, seções e fluxo de captação.
+- **[`docs/PROJECT.md`](docs/PROJECT.md)** — Objetivo do site, posicionamento True Growth / PRV™ (Previsibilidade, Receita e Validação), público-alvo, seções e fluxo de captação.
 - **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — Arquitetura técnica, diagnóstico de HTML/CSS/JS, estado do Supabase e melhorias planejadas.
 - **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** — Estratégia `main` vs `develop`, Preview Deployments na Vercel, aprovação, segurança e pendências.
 - **[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — Registro cronológico de versões, auditorias e alterações.

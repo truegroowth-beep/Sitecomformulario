@@ -1,8 +1,8 @@
-# Arquitetura Técnica
+# Arquitetura Técnica — True Growth PRV™
 
 ## Visão Geral
 
-O projeto é uma aplicação web **estática pura** (Vanilla HTML/CSS/JS), sem bundler, framework ou servidor backend próprio. O front-end comunica-se diretamente com o **Supabase PostgREST** via `fetch()`.
+O projeto é uma aplicação web **estática pura** (Vanilla HTML/CSS/JS) da landing page **PRV™ (Previsibilidade, Receita e Validação)**, sem bundler, framework ou servidor backend próprio. O front-end comunica-se diretamente com o **Supabase PostgREST** via `fetch()`.
 
 ```text
 Navegador (index.html + style.css + script.js)
@@ -54,4 +54,4 @@ Navegador (index.html + style.css + script.js)
 1. Consolidar todo CSS em `style.css` e todo JS em `script.js`, removendo blocos inline e código morto.
 2. Envolver os campos de diagnóstico em `<form>` semântico, com acessibilidade ARIA no `.select-bar` e no FAQ.
 3. Implementar menu mobile para viewports `<= 960px` e corrigir contraste de `--txt-muted`.
-4. Otimizar `icone3d.png` (~593 KB) para WebP/AVIF e adicionar metadados completos de SEO (Open Graph, `meta description`, `canonical`, favicon, `robots.txt`, `sitemap.xml`).
+4. Otimizar `icone3d.png` (~593 KB) para WebP/AVIF, adicionar metadados completos de SEO (Open Graph, `meta description`, `canonical`, favicon, `robots.txt`, `sitemap.xml`) e alinhar `<title>`/copy do `index.html` à definição oficial do **PRV™ (Previsibilidade, Receita e Validação)**.

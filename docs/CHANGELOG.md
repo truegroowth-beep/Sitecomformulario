@@ -18,6 +18,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Arquivo `vercel.json` com cabeçalhos HTTP de segurança (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
 ### Changed
+- Corrigidas todas as referências ao significado oficial do método **PRV™** para **Previsibilidade, Receita e Validação** em `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md` e `docs/CHANGELOG.md` (mantendo `index.html` intacto nesta etapa e registrando a pendência de alinhamento de copy no HTML).
 - Padronizados `README.md`, `docs/PROJECT.md` e `docs/DEPLOYMENT.md` para evitar duplicação com `docs/ARCHITECTURE.md` e incluir identidade/posicionamento da True Growth, fluxo completo de captação, distinção de identidades (`truegroowth@gmail.com` vs `truegroowth-beep` vs `yurigonzagaweb-prog`) e procedimentos de segurança e variáveis de ambiente.
 
 ### Verified (Auditoria e Inspeção Somente Leitura — 2026-12-05)

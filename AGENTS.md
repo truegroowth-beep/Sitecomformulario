@@ -1,6 +1,6 @@
 # Regras Permanentes para Agentes e Contribuidores (`AGENTS.md`)
 
-Este arquivo define as diretrizes obrigatórias para qualquer agente de IA ou desenvolvedor que atue neste repositório.
+Este arquivo define as diretrizes obrigatórias para qualquer agente de IA ou desenvolvedor que atue neste repositório (Landing Page True Growth — método **PRV™: Previsibilidade, Receita e Validação**).
 
 ## 1. Análise Prévia e Preservação
 - **Analisar antes de alterar:** leia os arquivos afetados e a documentação em `docs/` antes de propor ou aplicar mudanças.

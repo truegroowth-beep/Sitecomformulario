@@ -1,4 +1,6 @@
-# Deploy, Ambientes e Integrações
+# Deploy, Ambientes e Integrações — True Growth PRV™
+
+Projeto da landing page **PRV™ (Previsibilidade, Receita e Validação)** da True Growth.
 
 ## 1. Repositório GitHub e Governança de Acessos
 
