@@ -1,66 +1,58 @@
-# Visão do Projeto — True Growth PRV™
+# Visão do Projeto — True Growth
 
 ## Objetivo do Site
 
-Landing page de conversão da **True Growth** com foco em captar leads qualificados para diagnóstico comercial gratuito do método **PRV™ (Previsibilidade, Receita e Validação)**, direcionando potenciais clientes para preenchimento do formulário de diagnóstico ou contato direto via WhatsApp.
+Landing page institucional e comercial da **True Growth**, voltada para apresentar seu posicionamento em **Crescimento Empresarial** e suas duas frentes independentes de atuação — **Aquisição de Clientes** e **PRV™ (Previsibilidade, Receita e Validação)** — convertendo visitantes em contatos comerciais através de um formulário único integrado ao Supabase e ao WhatsApp.
 
 ## Identidade e Posicionamento da True Growth
 
-- **Posicionamento:** consultoria/implementação comercial prática ("não mandamos um PDF e sumimos"), com foco em previsibilidade de vendas baseada em método e dados — em oposição ao improviso e "achismo".
-- **Metodologia central — PRV™ (Previsibilidade, Receita e Validação):**
-  - **Previsibilidade:** estruturação de CRM, funil, scripts e rotina padronizados para eliminar o improviso na operação comercial.
-  - **Receita:** pipeline ativo, follow-up disciplinado e conversão consistente orientada a crescimento de faturamento.
-  - **Validação:** métricas semanais medidas, registradas e ajustadas com base em dados reais de execução.
-  - *(A landing page atual também destaca o pilar complementar de **Cultura Forte** para alinhamento e treinamento contínuo da equipe.)*
-- **Identidade visual e tom de voz:**
-  - Comunicação direta, objetiva e orientada a ROI e controle operacional.
-  - Tema escuro de alto contraste com destaque neon verde (`--bg-base: #020c07`, `--verde: #2dffaa`), tipografia display `Bebas Neue` e corpo `DM Sans`.
+- **Marca:** **TRUE GROWTH — Crescimento Empresarial — Transforme crescimento em processo.**
+- **Posicionamento estratégico:** atuação com estratégia e execução orientada a crescimento empresarial e visão de negócio — **sem** se posicionar como agência tradicional de marketing, publicidade, tráfego pago, social media ou branding.
+- **Independência das soluções:** Aquisição de Clientes e PRV™ são frentes independentes; uma empresa pode contratar apenas Aquisição, apenas PRV™ ou combinar as duas soluções conforme seu momento e necessidade.
+- **Regras de credibilidade e copy:**
+  - Não exige faturamento mínimo (o formulário atende empresas de qualquer porte, segmento ou faturamento).
+  - Não exibe preços fixos nem escopos engessados.
+  - Não utiliza promessas de faturamento, garantias de resultado, estatísticas sem fonte ou depoimentos fictícios.
 
 ## Público-Alvo
 
-- Empresas **B2B e B2C** com operação comercial ativa e faturamento mensal de **R$ 100 mil/mês ou mais (`100k+/mês`)**.
-- Operações que já geram leads, mas perdem receita por falta de processo, follow-up, CRM estruturado ou previsibilidade de metas (posicionamento apoiado pelo indicador de `+120` operações escaladas).
+- Empresas que desejam estruturar sua aquisição de novas oportunidades comerciais e/ou organizar sua operação de vendas para crescer com mais direção, eficiência e previsibilidade, independentemente de porte, segmento ou faixa de faturamento.
 
-## Funcionalidades Existentes (`index.html`)
+## Estrutura e Funcionalidades Existentes (`index.html`)
 
-A página única é organizada em 13 blocos funcionais:
+1. **Navegação fixa (`.nav`):** logotipo (`logo.png`), posicionamento da marca, links âncora (`#solucoes`, `#aquisicao`, `#prv`, `#como-trabalhamos`), CTA (`#formulario`) e menu responsivo (`#nav-toggle` / `#nav-mobile`) para telas `<= 960px`.
+2. **Seção 1 — Hero (`#inicio`):** proposta de valor central, botão principal **"Conheça nossas soluções"** (`#solucoes`) e elemento visual 3D (`icone3d.png` + SVG orbital animado).
+3. **Faixa de posicionamento (`.ticker-band`):** reforço visual contínuo das duas frentes e do lema da marca.
+4. **Seção 2 — Apresentação das Soluções (`#solucoes`):** seção em fundo claro para contraste, destacando a independência entre:
+   - **Solução 01 — Aquisição de Clientes:** atração de novas oportunidades com estratégia multicanal, botão **"Conhecer Aquisição"** (`#aquisicao`) e opção de pré-seleção no formulário.
+   - **Solução 02 — PRV™:** estruturação comercial (**Previsibilidade, Receita e Validação**), botão **"Conhecer o PRV™"** (`#prv`) e opção de pré-seleção no formulário.
+5. **Seção 3 — Aquisição de Clientes (`#aquisicao`):** apresentação das 4 frentes (Tráfego pago e gestão de campanhas em Meta Ads, Google Ads, YouTube Ads, TikTok Ads e outras plataformas conforme estratégia; Conteúdo estratégico; Desenvolvimento de criativos; Gestão e otimização), das 3 opções comerciais sem preços (**Conteúdo Estratégico**, **Performance**, **Aquisição Integrada**) e CTA **"Solicitar uma proposta"**.
+6. **Seção 4 — PRV™ (`#prv`):** apresentação detalhada de **PRV™ — Previsibilidade, Receita e Validação**, listagem dos 9 possíveis componentes conforme diagnóstico (diagnóstico comercial, processo de vendas, funil, CRM, metas e indicadores, scripts e follow-up, rotinas, acompanhamento e gargalos), bloco **Resultado esperado** e CTA **"Quero estruturar minha operação comercial"**.
+7. **Seção 5 — Como Trabalhamos (`#como-trabalhamos`):** seção em fundo claro com 4 etapas (**Diagnóstico**, **Estratégia**, **Implementação**, **Acompanhamento**) e esclarecimento de que o processo varia conforme a solução contratada.
+8. **Seção 6 — Formulário Único de Contato (`#formulario`):** formulário universal para qualquer empresa.
+9. **Seção 7 — Chamada Final (`#contato`):** CTA **"Fale com a True Growth"** direcionando para `#formulario`.
+10. **Rodapé (`.footer`):** identidade da marca e links de navegação interna.
 
-1. **Barra de navegação fixa (`.nav`):** logotipo (`logo.png`), links âncora (`#servicos`, `#processo`, `#resultados`) e botão CTA (`#contato`). *(Obs.: em telas `<= 960px`, os links ficam ocultos pelo CSS atual).*
-2. **Hero (`.hero`):** badge de qualificação (`100k+/mês`), proposta de valor do PRV™, CTA para WhatsApp, estatísticas (`+120` e `100k+`) e composição visual com `icone3d.png` e SVG animado com partículas orbitais.
-3. **Faixa animada (`.ticker-band`):** letreiro contínuo com reforço de posicionamento e pausa no hover.
-4. **Formulário de Diagnóstico (`#diagnostico`):** captação estruturada integrada ao Supabase (detalhada abaixo).
-5. **Seção Problema (`.problema`):** 4 cards destacando perdas por improviso e ausência de follow-up.
-6. **Seção PRV™ (`.secao-3d`):** apresentação da metodologia com 4 cards visuais e CTA para WhatsApp *(observação: na versão atual do `index.html`, o texto publicado ainda exibe "Processo, Resultado e Vendas" + "Cultura Forte"; o alinhamento do copy para **Previsibilidade, Receita e Validação** está pendente de autorização para edição do HTML)*.
-7. **Solução / Serviços (`#servicos`):** 4 frentes de atuação (Diagnóstico Cirúrgico, Estruturação de Funil e Processos, Implementação com seu Time, Controle e Otimização Contínua).
-8. **Etapas do Método (`#processo`):** linha do tempo em 4 passos (Diagnóstico → Estruturação → Implementação → Otimização).
-9. **Resultados (`#resultados`):** grade com 4 métricas de prova social (`+340%`, `+68%`, `3x`, `-40%`).
-10. **Depoimentos (`.depoimentos`):** 3 cards de clientes com cargo e relato.
-11. **FAQ (`.faq-section`):** acordeão interativo com 5 perguntas e respostas sobre elegibilidade, prática, equipe, prazo e acompanhamento.
-12. **CTA Final (`#contato`):** chamada final de conversão para atendimento imediato via WhatsApp.
-13. **Rodapé (`.footer`):** logotipo, aviso de direitos autorais (`© 2026 True Growth`) e links legais (*Política de Privacidade* e *Termos de Uso*, atualmente com `href="#"`).
+## Formulário Único e Fluxo de Captação
 
-**Interações adicionais:** animações de entrada no scroll (`IntersectionObserver` em `script.js`) e destaque de seção ativa no menu durante a rolagem.
+### Campos obrigatórios (`#lead-form`)
+1. **Nome** (`nome`)
+2. **Nome da empresa** (`empresa`)
+3. **WhatsApp** (`whatsapp`) — máscara automática e validação de formato brasileiro com DDD (10 ou 11 dígitos).
+4. **Segmento da empresa** (`nicho`)
+5. **Como podemos ajudar?** (`servico`) — opções:
+   - `Tráfego pago`
+   - `Conteúdo estratégico`
+   - `Desenvolvimento de criativos`
+   - `Aquisição integrada`
+   - `Estruturação comercial (PRV™)`
+   - `Ainda não sei. Preciso de orientação.`
 
-## Formulário e Fluxo de Captação
+### Comportamento e fluxo após envio
+- Botões com `data-preselect` nas seções `#solucoes`, `#aquisicao` e `#prv` rolam para `#formulario` e pré-selecionam a opção correspondente no campo **Como podemos ajudar?**, mantendo livre alteração pelo visitante.
+- Ao enviar, o front-end valida todos os campos obrigatórios e o WhatsApp e realiza `POST /rest/v1/diagnosticos` no Supabase.
+- **Somente após confirmação HTTP de sucesso do Supabase**, exibe `#form-success` e abre o WhatsApp (`https://wa.me/5574988010822?text=...`) com mensagem contextualizada contendo os dados preenchidos e a solução selecionada.
+- Se o envio ao Supabase falhar, **não** abre o WhatsApp; exibe mensagem de erro clara em `#form-error` e permite nova tentativa.
 
-### Canais de captação
-- **Canal 1 — Formulário (`#diagnostico`):** envia o lead diretamente para a tabela `diagnosticos` no Supabase (`POST /rest/v1/diagnosticos`).
-- **Canal 2 — WhatsApp direto:** 3 botões CTA (`Hero`, `O que é PRV™` e `CTA Final`) direcionam para `https://wa.me/5574988010822`.
-
-### Campos e fluxo do formulário
-1. O visitante preenche:
-   - `nome` (`#nome`): nome completo *(validado como obrigatório no JS)*.
-   - `nicho` (`#nicho`): segmento da empresa *(enviado como string; opcional na validação atual)*.
-   - `whatsapp` (`#whatsapp`): telefone de contato *(validado apenas como não vazio, sem máscara ou validação de DDD/dígitos)*.
-   - `faturamento` (`.select-bar` + `input[name="faturamento"]`): seleção única entre `50 mil a 100 mil`, `100 mil a 500 mil`, `500 mil a 1 milhão` e `1 milhão+` *(enviado como `null` caso não selecionado)*.
-2. Ao clicar em `#btn-submit`, o script entra em estado de carregamento (`.loading`, botão desabilitado) e envia o payload JSON `{ nome, nicho, whatsapp, faturamento }` ao Supabase.
-3. Em caso de sucesso, oculta `#form-fields` e exibe `#form-success` informando retorno em até 24h pelo WhatsApp; em caso de falha, exibe `#form-error` sugerindo contato pelo WhatsApp.
-
-*(Nota histórica: até o commit `f75ea4c`, o formulário também coletava `funcionarios`, `comercial` e `dor`, que foram removidos da interface e do payload JS.)*
-
-## Pendências de Produto e Conformidade
-
-- Criar páginas reais de **Política de Privacidade** e **Termos de Uso** e incluir aviso de consentimento LGPD no formulário.
-- Ajustar o botão *"Diagnóstico gratuito"* da navbar de `#contato` para `#diagnostico`.
-- Tornar o formulário um `<form>` semântico, com validação de telefone/WhatsApp, obrigatoriedade clara de `nicho`/`faturamento` e proteção anti-spam.
-- Alinhar o copy do `index.html` (`<title>`, `.ticker-band` e seção `.secao-3d`) ao significado oficial do método **PRV™ (Previsibilidade, Receita e Validação)** quando edições no HTML forem autorizadas.
+### Pendência de Banco de Dados (Supabase)
+- A tabela `diagnosticos` no Supabase ainda precisa receber as colunas `empresa` (`text`) e `servico` (`text`) para persistir os novos campos sem erro HTTP 400 (ver [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) e [`docs/DEPLOYMENT.md`](DEPLOYMENT.md)).

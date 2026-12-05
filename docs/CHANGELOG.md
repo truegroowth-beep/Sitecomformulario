@@ -6,30 +6,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Unreleased] — Branch `develop`
 
 ### Added
-- Criado `AGENTS.md` na raiz com regras permanentes de governança, preservação de código/banco, segurança, uso da branch `develop`, exigência de aprovação antes da produção e atualização contínua da documentação.
-- Criada a branch `develop` a partir do commit `f75ea4c` de `main`, mantendo `main` intacta.
-- Estrutura completa de documentação em Markdown:
-  - `README.md`
-  - `docs/PROJECT.md`
-  - `docs/ARCHITECTURE.md`
-  - `docs/DEPLOYMENT.md`
-  - `docs/CHANGELOG.md`
-- Arquivo `.gitignore` para arquivos de sistema (`.DS_Store`), editores, `.vercel`, `.env*`, `node_modules/` e logs.
-- Arquivo `vercel.json` com cabeçalhos HTTP de segurança (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- Reestruturação completa da landing page em `index.html`, `style.css` e `script.js` mantendo as integrações existentes:
+  - Novo posicionamento da marca: **TRUE GROWTH — Crescimento Empresarial — Transforme crescimento em processo.**
+  - Apresentação de duas soluções independentes (**Aquisição de Clientes** e **PRV™ — Previsibilidade, Receita e Validação**), sem exigência de faturamento mínimo de R$ 100 mil/mês e sem contratação conjunta obrigatória.
+  - Seção completa de **Aquisição de Clientes** (`#aquisicao`) com tráfego pago multicanal (Meta Ads, Google Ads, YouTube Ads, TikTok Ads e outras plataformas), conteúdo estratégico, desenvolvimento de criativos, gestão/otimização e 3 opções comerciais sem exibição de preços (**Conteúdo Estratégico**, **Performance**, **Aquisição Integrada**).
+  - Seção completa do **PRV™ — Previsibilidade, Receita e Validação** (`#prv`) com 9 possíveis frentes conforme diagnóstico e bloco **Resultado esperado**.
+  - Seção **Como Trabalhamos** (`#como-trabalhamos`) com 4 etapas independentes da solução contratada.
+  - **Formulário único universal** (`#lead-form` em `#formulario`) com 5 campos obrigatórios (`nome`, `empresa`, `whatsapp`, `nicho`, `servico`), pré-seleção automática via botões `data-preselect` nas seções e livre alteração pelo visitante.
+  - Máscara e validação de WhatsApp brasileiro com DDD, tratamento acessível de teclado/ARIA no campo **Como podemos ajudar?** e menu mobile responsivo (`#nav-toggle` / `#nav-mobile`).
+  - Fluxo pós-envio: abertura do WhatsApp (`5574988010822`) com mensagem contextualizada **somente após confirmação de salvamento no Supabase** (se o envio falhar, exibe erro sem abrir o WhatsApp).
+- Seções claras (`#solucoes` e `#como-trabalhamos`) alternadas com a identidade escura verde/preto para contraste e legibilidade.
+- Criado `AGENTS.md` na raiz e documentação inicial (`README.md`, `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/CHANGELOG.md`), `.gitignore` e `vercel.json`.
 
 ### Changed
-- Corrigidas todas as referências ao significado oficial do método **PRV™** para **Previsibilidade, Receita e Validação** em `README.md`, `AGENTS.md`, `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md` e `docs/CHANGELOG.md` (mantendo `index.html` intacto nesta etapa e registrando a pendência de alinhamento de copy no HTML).
-- Padronizados `README.md`, `docs/PROJECT.md` e `docs/DEPLOYMENT.md` para evitar duplicação com `docs/ARCHITECTURE.md` e incluir identidade/posicionamento da True Growth, fluxo completo de captação, distinção de identidades (`truegroowth@gmail.com` vs `truegroowth-beep` vs `yurigonzagaweb-prog`) e procedimentos de segurança e variáveis de ambiente.
+- Consolidados todos os estilos anteriormente inline em `index.html` para `style.css` e toda a lógica JS anteriormente inline para `script.js`.
+- Removidas métricas/percentuais sem fonte comprovada (`+120`, `100k+`, `+340%`, `+68%`, `3x`, `-40%`), depoimentos genéricos não verificados (`Marcos Ferreira`, `Ana Carvalho`, `Ricardo Lima`), termos genéricos (`360°`, garantia de resultados) e perguntas de faturamento/porte no formulário.
+- Atualizados `README.md`, `docs/PROJECT.md`, `docs/ARCHITECTURE.md` e `docs/CHANGELOG.md` para refletir o novo posicionamento, formulário único e estado técnico.
 
-### Verified (Auditoria e Inspeção Somente Leitura — 2026-12-05)
-- **GitHub:** confirmado remoto `truegroowth-beep/Sitecomformulario` (`PUBLIC`, branch padrão `main`), histórico de 5 commits diretos e ausência de PRs ou proteção de branch visível; identificada restrição de permissão local (`yurigonzagaweb-prog` possui apenas `READ`, bloqueando `git push` com `HTTP 403`).
-- **Vercel:** confirmada integração ativa via `vercel[bot]` no GitHub; produção publicada em `https://sitecomformulario-gold.vercel.app` (`HTTP 200`, deployment `4396069701` do commit `f75ea4c`); `vercel` CLI não instalada localmente.
-- **Supabase:** inspeção somente leitura no endpoint `oyfitnieqjgujjtnhckt.supabase.co/rest/v1/diagnosticos` retornou `HTTP 200` com `content-range: */0` e esquema OpenAPI vazio (`paths: []`) para `anon`. Verificação completa de RLS e constraints `NOT NULL` pendente no painel do Supabase.
+### Verified
+- Auditoria estática via Python (`html.parser` + regex): todas as âncoras internas e opções `data-preselect` conferem com os IDs e opções do dropdown; zero estilos/scripts inline em `index.html`; zero menções aos termos removidos (`100k`, `Processo, Resultado e Vendas`, `360`, percentuais não comprovados, `faturamento`).
+- Simulação DOM em `jsc` (`JavaScriptCore`): validados pré-seleção, bloqueio de campos vazios, rejeição de WhatsApp inválido, máscara `(11) 99999-8888`, bloqueio da abertura do WhatsApp quando o Supabase retorna erro e abertura contextual do WhatsApp apenas após retorno `ok` do Supabase.
+- Inspeção somente leitura no Supabase (`HEAD`/`GET ?limit=0`): confirmadas colunas existentes (`id`, `created_at`, `nome`, `nicho`, `whatsapp`, `funcionarios`, `comercial`, `faturamento`, `dor` — `HTTP 200`) e ausência atual de `empresa` e `servico` (`HTTP 400`).
 
 ### Pending
-- Conceder permissão `Write` para `yurigonzagaweb-prog` no repositório (ou autenticar conta `truegroowth-beep`) para executar `git push -u origin develop` e validar o Preview Deployment na Vercel.
-- Configurar Branch Protection na `main` no GitHub.
-- Validar políticas RLS e schema da tabela `diagnosticos` no painel do Supabase.
+- **Supabase (obrigatório antes do teste real do formulário):** autorizar e executar a adição das colunas `empresa` (`text`) e `servico` (`text`) na tabela `public.diagnosticos` (além de auditar políticas RLS no painel).
+- **Validação visual em navegador real:** inspeção visual e de responsividade em Chrome/dispositivos reais (não executada automaticamente porque `DevToolsActivePort` do Chrome não estava ativo no ambiente).
+- **Envio para Preview e Produção:** após revisão local na branch `develop`, autorizar `git push origin develop` para gerar novo Preview Deployment na Vercel; não fazer merge para `main` sem aprovação explícita.
 
 ## [Histórico Base em `main`]
 
