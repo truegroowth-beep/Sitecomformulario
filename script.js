@@ -1,6 +1,7 @@
 /* =============================================
    TRUE GROWTH — script.js
-   Animações, navegação, pré-seleção, Supabase e WhatsApp
+   Animações, navegação, pré-seleção de necessidades,
+   validação, Supabase e WhatsApp
    ============================================= */
 
 (() => {
@@ -48,7 +49,7 @@
   // ── Animação de entrada ao rolar ──
   function initScrollReveal() {
     const targets = document.querySelectorAll(
-      '.solucao-card, .servico-card, .pacote-card, .pstep, .prv-resultado-box'
+      '.desafio-card, .solucao-card, .pacote-card, .pstep, .prv-resultado-box'
     );
 
     if (!('IntersectionObserver' in window) || targets.length === 0) return;
@@ -119,9 +120,9 @@
     );
   }
 
-  // ── Dropdown acessível "Como podemos ajudar?" + Pré-seleção ──
-  function initServiceSelect() {
-    const bar = document.querySelector('.select-bar[data-name="servico"]');
+  // ── Dropdown acessível "O que sua empresa precisa melhorar neste momento?" ──
+  function initNeedSelect() {
+    const bar = document.querySelector('.select-bar[data-name="necessidade"]');
     if (!bar) return null;
 
     const trigger = bar.querySelector('.select-bar-trigger');
@@ -207,14 +208,13 @@
       }
     });
 
-    // Botões/links que pré-selecionam solução ao navegar para o formulário
+    // Botões de Aquisição e PRV™ pré-selecionam a necessidade correspondente
     document.querySelectorAll('[data-preselect]').forEach((el) => {
       el.addEventListener('click', () => {
         const value = el.getAttribute('data-preselect');
         if (value) {
           selectValue(value);
         }
-        // Garante visibilidade do formulário caso estivesse no estado de sucesso
         const fields = document.getElementById('form-fields');
         const success = document.getElementById('form-success');
         if (fields && success && success.classList.contains('show')) {
@@ -240,7 +240,6 @@
 
   function isValidBrazilianWhatsApp(raw) {
     let digits = raw.replace(/\D/g, '');
-    // Aceita prefixo 55 caso o usuário digite DDI (12 ou 13 dígitos)
     if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55')) {
       digits = digits.slice(2);
     }
@@ -271,22 +270,22 @@
     return true;
   }
 
-  function buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, servico }) {
+  function buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, necessidade }) {
     const text = [
       'Olá, equipe True Growth! Acabei de enviar uma solicitação pelo site.',
       '',
       `*Nome:* ${nome}`,
       `*Empresa:* ${empresa}`,
-      `*WhatsApp:* ${whatsapp}`,
       `*Segmento:* ${nicho}`,
-      `*Como podemos ajudar:* ${servico}`,
+      `*WhatsApp:* ${whatsapp}`,
+      `*O que precisa melhorar:* ${necessidade}`,
     ].join('\n');
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   }
 
-  // ── Inicialização do Formulário Único ──
-  function initForm(serviceSelect) {
+  // ── Inicialização do Formulário Universal ──
+  function initForm(needSelect) {
     const form = document.getElementById('lead-form');
     if (!form) return;
 
@@ -329,13 +328,13 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
-        const hidden = serviceSelect?.bar?.querySelector('input[type="hidden"]');
-        const label = serviceSelect?.bar?.querySelector('.select-bar-label');
+        const hidden = needSelect?.bar?.querySelector('input[type="hidden"]');
+        const label = needSelect?.bar?.querySelector('.select-bar-label');
         if (hidden) hidden.value = '';
         if (label) label.textContent = 'Selecione uma opção';
-        if (serviceSelect?.bar) {
-          serviceSelect.bar.classList.remove('selected', 'open', 'is-invalid');
-          serviceSelect.bar.querySelectorAll('.select-bar-item').forEach((item) => {
+        if (needSelect?.bar) {
+          needSelect.bar.classList.remove('selected', 'open', 'is-invalid');
+          needSelect.bar.querySelectorAll('.select-bar-item').forEach((item) => {
             item.classList.remove('active');
             item.setAttribute('aria-selected', 'false');
           });
@@ -356,7 +355,7 @@
       const empresa = empresaEl.value.trim();
       const whatsapp = whatsappEl.value.trim();
       const nicho = nichoEl.value.trim();
-      const servico = serviceSelect ? serviceSelect.getValue() : '';
+      const necessidade = needSelect ? needSelect.getValue() : '';
 
       const missing = [];
       if (!nome) {
@@ -375,9 +374,9 @@
         nichoEl.classList.add('is-invalid');
         missing.push('Segmento da empresa');
       }
-      if (!servico) {
-        if (serviceSelect?.bar) serviceSelect.bar.classList.add('is-invalid');
-        missing.push('Como podemos ajudar?');
+      if (!necessidade) {
+        if (needSelect?.bar) needSelect.bar.classList.add('is-invalid');
+        missing.push('O que sua empresa precisa melhorar neste momento?');
       }
 
       if (missing.length > 0) {
@@ -396,9 +395,9 @@
       submitBtn.disabled = true;
 
       try {
-        await enviarDiagnostico({ nome, empresa, whatsapp, nicho, servico });
+        await enviarDiagnostico({ nome, empresa, whatsapp, nicho, necessidade });
 
-        const waUrl = buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, servico });
+        const waUrl = buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, necessidade });
         if (whatsappFallbackLink) {
           whatsappFallbackLink.setAttribute('href', waUrl);
         }
@@ -423,7 +422,7 @@
     initHeroParticles();
     initScrollReveal();
     initNavigation();
-    const serviceSelect = initServiceSelect();
-    initForm(serviceSelect);
+    const needSelect = initNeedSelect();
+    initForm(needSelect);
   });
 })();

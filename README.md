@@ -1,6 +1,6 @@
 # True Growth — Crescimento Empresarial
 
-Site institucional e captação comercial da **True Growth** (*Crescimento Empresarial — Transforme crescimento em processo.*), estruturado em torno de duas soluções independentes: **Aquisição de Clientes** e **PRV™ (Previsibilidade, Receita e Validação)**.
+Site institucional da **True Growth** (*Crescimento Empresarial — Transforme crescimento em processo.*), estruturado para apresentar os desafios do crescimento empresarial e as duas alavancas independentes de atuação: **Aquisição de Clientes** e **PRV™ (Previsibilidade, Receita e Validação)**.
 
 - **Produção atual (`main`):** https://sitecomformulario-gold.vercel.app
 - **Repositório:** https://github.com/truegroowth-beep/Sitecomformulario
@@ -11,16 +11,16 @@ Site institucional e captação comercial da **True Growth** (*Crescimento Empre
 
 - **Front-end:** HTML5, CSS3 e JavaScript puro (site estático, sem build step)
 - **Tipografia:** Google Fonts (`Bebas Neue` e `DM Sans`)
-- **Captação de leads:** formulário único integrado ao Supabase (`POST /rest/v1/diagnosticos`) com redirecionamento contextual para WhatsApp após confirmação
+- **Captação:** formulário universal integrado ao Supabase (`POST /rest/v1/diagnosticos`) com redirecionamento contextual para WhatsApp após confirmação
 - **Hospedagem e Previews:** Vercel integrada ao GitHub (`vercel[bot]`)
 
 ## Estrutura do Projeto
 
 ```text
 Sitecomformulario/
-├── index.html          # Estrutura semântica da landing page e formulário único
-├── style.css           # Design tokens (tema escuro + seções claras), layout e responsividade
-├── script.js           # Navegação mobile, pré-seleção, validação, Supabase e WhatsApp
+├── index.html          # Narrativa estratégica, seções claras/escuras e formulário universal
+├── style.css           # Design tokens, contraste claro/escuro e responsividade
+├── script.js           # Navegação, pré-seleção de necessidades, validação, Supabase e WhatsApp
 ├── logo.png            # Logotipo True Growth (447×180)
 ├── icone3d.png         # Ilustração 3D da seção Hero (825×887)
 ├── .gitignore          # Exclusões locais (.DS_Store, .vercel, .env*, node_modules)
@@ -28,28 +28,26 @@ Sitecomformulario/
 ├── AGENTS.md           # Regras permanentes de trabalho, segurança e aprovação
 ├── README.md           # Apresentação e índice da documentação
 └── docs/
-    ├── PROJECT.md      # Posicionamento, soluções, seções e fluxo de captação
-    ├── ARCHITECTURE.md # Arquitetura técnica, arquivos, schema Supabase e backlog
+    ├── PROJECT.md      # Posicionamento, narrativa, soluções e formulário universal
+    ├── ARCHITECTURE.md # Arquitetura técnica, arquivos, schema Supabase e SQL pendente
     ├── DEPLOYMENT.md   # GitHub, Vercel, Preview Deployments, Supabase e segurança
     └── CHANGELOG.md    # Histórico de alterações, testes e pendências
 ```
 
 ## Execução Local
 
-Sirva a raiz com um servidor HTTP estático (evitando limitações do protocolo `file://`):
-
 ```bash
 python3 -m http.server 8080
 ```
 
-Depois acesse `http://localhost:8080`.
+Acesse `http://localhost:8080`.
 
-> **Aviso:** o formulário envia diretamente para o endpoint do Supabase configurado em `script.js`. Evite envios fictícios sem alinhamento prévio para não misturar registros de teste com leads reais.
+> **Aviso:** o formulário envia para o endpoint do Supabase configurado em `script.js`. Evite envios de teste desnecessários na base de produção.
 
 ## Documentação
 
-- **[`AGENTS.md`](AGENTS.md)** — Regras permanentes para agentes e contribuidores (branches, segurança, banco de dados, aprovação e testes).
-- **[`docs/PROJECT.md`](docs/PROJECT.md)** — Posicionamento da marca, soluções independentes (Aquisição e PRV™), seções e regras do formulário único.
-- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — Estrutura de `index.html`, `style.css` e `script.js`, schema do Supabase e melhorias planejadas.
-- **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** — Estratégia `main` vs `develop`, Preview Deployments na Vercel, aprovação, segurança e pendências.
-- **[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — Registro cronológico de versões, testes e alterações.
+- **[`AGENTS.md`](AGENTS.md)** — Regras permanentes para agentes e contribuidores.
+- **[`docs/PROJECT.md`](docs/PROJECT.md)** — Posicionamento, desafios do crescimento, soluções independentes e formulário universal.
+- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — Estrutura técnica, integrações e alterações de schema pendentes no Supabase.
+- **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)** — Estratégia `main` vs `develop`, Preview Deployments na Vercel, aprovação e segurança.
+- **[`docs/CHANGELOG.md`](docs/CHANGELOG.md)** — Histórico cronológico de alterações, testes e pendências.
