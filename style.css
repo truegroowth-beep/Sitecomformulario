@@ -9,6 +9,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :root {
   /* Paleta escura True Growth */
   --bg-base:     #020c07;
@@ -140,18 +144,11 @@ body::before {
   font-size: 17px;
   line-height: 1.7;
   color: var(--txt-mid);
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .section-lead--dark {
   color: var(--txt-dark-mid);
-}
-
-.section-lead-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 740px;
 }
 
 /* ── BOTÕES ── */
@@ -231,7 +228,7 @@ body::before {
 .btn-large {
   min-height: 54px;
   font-size: 16px;
-  padding: 0 30px;
+  padding: 0 28px;
 }
 
 /* ── NAV ── */
@@ -271,27 +268,6 @@ body::before {
   width: auto;
   display: block;
   object-fit: contain;
-}
-
-.nav-brand-meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-  border-left: 1px solid var(--border-mid);
-  padding-left: 12px;
-}
-
-.nav-brand-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--verde);
-}
-
-.nav-brand-tagline {
-  font-size: 11px;
-  color: var(--txt-muted);
 }
 
 .nav-links {
@@ -374,7 +350,7 @@ body::before {
   justify-content: center;
 }
 
-/* ── SEÇÃO 1: HERO ── */
+/* ── HERO ── */
 .hero {
   min-height: calc(100vh - 52px);
   padding: 122px 24px 80px;
@@ -443,11 +419,6 @@ body::before {
   letter-spacing: 0.015em;
   color: var(--txt);
   margin-bottom: 20px;
-}
-
-.hero-title em {
-  font-style: normal;
-  color: var(--verde);
 }
 
 .hero-sub {
@@ -563,7 +534,7 @@ body::before {
   z-index: 1;
 }
 
-/* ── FAIXA DE POSICIONAMENTO ── */
+/* ── FAIXA (TICKER) ── */
 .ticker-band {
   width: 100%;
   overflow: hidden;
@@ -593,7 +564,7 @@ body::before {
   display: flex;
   white-space: nowrap;
   width: max-content;
-  animation: ticker-scroll 30s linear infinite;
+  animation: ticker-scroll 28s linear infinite;
 }
 
 .ticker-band:hover .ticker-track {
@@ -609,7 +580,7 @@ body::before {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--verde);
-  padding: 0 34px;
+  padding: 0 32px;
 }
 
 .ticker-dot {
@@ -658,7 +629,7 @@ body::before {
   z-index: 1;
 }
 
-/* ── SEÇÃO: O QUE IMPEDE UMA EMPRESA DE CRESCER ── */
+/* ── DESAFIOS ── */
 .desafios-header {
   max-width: 780px;
   margin-bottom: 44px;
@@ -690,7 +661,7 @@ body::before {
 
 .desafio-num {
   font-family: var(--fonte-display);
-  font-size: 26px;
+  font-size: 24px;
   color: var(--verde-deep);
   line-height: 1;
 }
@@ -709,7 +680,7 @@ body::before {
 }
 
 .desafios-closing {
-  padding: 22px 26px;
+  padding: 24px 28px;
   border-radius: var(--radius-md);
   background: var(--txt-dark);
   color: var(--txt);
@@ -727,7 +698,7 @@ body::before {
   max-width: 760px;
 }
 
-/* ── SEÇÃO: COMO A TRUE GROWTH ATUA (DUAS ALAVANCAS) ── */
+/* ── SOLUÇÕES ── */
 .solucoes-header {
   max-width: 780px;
   margin-bottom: 44px;
@@ -735,19 +706,13 @@ body::before {
 
 .solucoes-note {
   margin-top: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
+  display: inline-block;
+  padding: 12px 16px;
   border-radius: var(--radius-md);
   background: rgba(45, 255, 170, 0.06);
   border: 1px solid var(--border-mid);
   font-size: 14px;
   color: var(--txt-mid);
-}
-
-.solucoes-note strong {
-  color: var(--verde);
 }
 
 .solucoes-grid {
@@ -771,7 +736,6 @@ body::before {
   transform: translateY(-4px);
 }
 
-/* Solução 01 — Aquisição (contraste claro sobre fundo escuro) */
 .solucao-card--aquisicao {
   background: var(--light-surface);
   border: 1px solid var(--light-border-strong);
@@ -788,21 +752,10 @@ body::before {
   color: var(--txt-dark);
 }
 
-.solucao-card--aquisicao p,
-.solucao-card--aquisicao li {
+.solucao-card--aquisicao p {
   color: var(--txt-dark-mid);
 }
 
-.solucao-card--aquisicao .solucao-list-title {
-  color: var(--txt-dark);
-}
-
-.solucao-card--aquisicao .solucao-subnote {
-  color: var(--txt-dark-muted);
-  border-top-color: var(--light-border);
-}
-
-/* Solução 02 — PRV™ (escura executiva com acento verde) */
 .solucao-card--prv {
   background: linear-gradient(160deg, #0b2015 0%, #05110a 100%);
   border: 1px solid var(--border-hot);
@@ -819,18 +772,8 @@ body::before {
   color: var(--txt);
 }
 
-.solucao-card--prv p,
-.solucao-card--prv li {
+.solucao-card--prv p {
   color: var(--txt-mid);
-}
-
-.solucao-card--prv .solucao-list-title {
-  color: var(--verde);
-}
-
-.solucao-card--prv .solucao-subnote {
-  color: var(--txt-muted);
-  border-top-color: var(--border);
 }
 
 .solucao-badge {
@@ -853,52 +796,7 @@ body::before {
 
 .solucao-card-body > p {
   font-size: 15px;
-  line-height: 1.68;
-  margin-bottom: 12px;
-}
-
-.solucao-list-title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin: 18px 0 10px;
-}
-
-.solucao-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 14px;
-}
-
-.solucao-list li {
-  font-size: 14px;
-  padding-left: 18px;
-  position: relative;
-  line-height: 1.5;
-}
-
-.solucao-list li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--verde-deep);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.solucao-card--prv .solucao-list li::before {
-  color: var(--verde);
-}
-
-.solucao-subnote {
-  font-size: 13px !important;
-  border-top: 1px solid;
-  padding-top: 12px;
-  margin-top: 12px;
-  margin-bottom: 0 !important;
+  line-height: 1.7;
 }
 
 .solucao-card-actions {
@@ -908,7 +806,7 @@ body::before {
   align-items: center;
 }
 
-/* ── SEÇÃO: AQUISIÇÃO EM MAIS DETALHES (FUNDO BRANCO) ── */
+/* ── AQUISIÇÃO ── */
 .aquisicao-header {
   max-width: 780px;
   margin-bottom: 42px;
@@ -918,7 +816,7 @@ body::before {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .pacote-card {
@@ -952,24 +850,6 @@ body::before {
   color: var(--txt-mid) !important;
 }
 
-.pacote-card--highlight .pacote-tag {
-  color: var(--verde);
-}
-
-.pacote-card--highlight .pacote-link {
-  color: var(--verde);
-}
-
-.pacote-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--verde-deep);
-  margin-bottom: 10px;
-}
-
 .pacote-card h3 {
   font-family: var(--fonte-display);
   font-size: 28px;
@@ -981,31 +861,6 @@ body::before {
   font-size: 15px;
   color: var(--txt-dark-mid);
   line-height: 1.68;
-}
-
-.pacote-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--verde-deep);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: gap 0.2s var(--ease);
-}
-
-.pacote-link:hover {
-  gap: 12px;
-}
-
-.aquisicao-rules-note {
-  font-size: 14px;
-  color: var(--txt-dark-muted);
-  margin-bottom: 28px;
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
-  background: var(--light-card);
-  border: 1px solid var(--light-border);
 }
 
 .section-cta-bar--light {
@@ -1027,75 +882,60 @@ body::before {
   line-height: 1.1;
 }
 
-/* ── SEÇÃO: PRV™ EM MAIS DETALHES ── */
-.prv-layout {
+/* ── PRV™ ── */
+.prv-header {
+  max-width: 780px;
+  margin-bottom: 40px;
+}
+
+.prv-pillars-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 48px;
-  align-items: start;
-  margin-bottom: 42px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
 }
 
-.prv-intro p {
-  font-size: 16px;
-  color: var(--txt-mid);
-  line-height: 1.75;
-  margin-bottom: 16px;
-}
-
-.prv-intro p:last-of-type {
-  margin-bottom: 0;
-}
-
-.prv-scope-note {
-  margin-top: 20px;
-  padding: 14px 18px;
-  border-left: 3px solid var(--verde);
-  background: rgba(45, 255, 170, 0.05);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 14px;
-  color: var(--txt-mid);
-}
-
-.prv-components {
+.prv-pillar-card {
   background: var(--bg-card);
   border: 1px solid var(--border-mid);
   border-radius: var(--radius-lg);
-  padding: 30px;
+  padding: 30px 26px;
 }
 
-.prv-components-title {
+.prv-pillar-card h3 {
+  font-family: var(--fonte-display);
+  font-size: 26px;
+  color: var(--verde);
+  margin-bottom: 10px;
+}
+
+.prv-pillar-card p {
+  font-size: 15px;
+  color: var(--txt-mid);
+  line-height: 1.65;
+}
+
+.prv-scope-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  margin-bottom: 32px;
+}
+
+.prv-scope-label {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--verde);
-  margin-bottom: 18px;
+  margin-bottom: 8px;
 }
 
-.prv-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.prv-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: rgba(2, 12, 7, 0.5);
-  border: 1px solid var(--border);
-  font-size: 14px;
+.prv-scope-items {
+  font-size: 15px;
   color: var(--txt);
-}
-
-.prv-list li svg {
-  color: var(--verde);
-  flex-shrink: 0;
-  margin-top: 2px;
+  line-height: 1.7;
 }
 
 .prv-resultado-box {
@@ -1128,7 +968,7 @@ body::before {
   color: var(--txt-dark-mid);
 }
 
-/* ── SEÇÃO: COMO TRABALHAMOS ── */
+/* ── PROCESSO ── */
 .processo-header {
   max-width: 760px;
   margin-bottom: 42px;
@@ -1171,17 +1011,41 @@ body::before {
   line-height: 1.65;
 }
 
-.processo-note {
-  margin-top: 26px;
-  font-size: 14px;
-  color: var(--txt-dark-mid);
-  padding: 15px 18px;
-  border-radius: var(--radius-md);
-  background: var(--light-card);
-  border: 1px solid var(--light-border);
+/* ── PROVA / RESULTADOS ── */
+.prova-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
-/* ── SEÇÃO: FORMULÁRIO UNIVERSAL ── */
+.prova-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.prova-card--full {
+  grid-column: 1 / -1;
+}
+
+.prova-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 10px;
+}
+
+.prova-text {
+  font-size: 16px;
+  color: var(--txt);
+  line-height: 1.7;
+}
+
+/* ── FORMULÁRIO ── */
 .form-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1209,15 +1073,15 @@ body::before {
 .form-left-item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   font-size: 14px;
   color: var(--txt-mid);
 }
 
-.form-left-item svg {
+.form-check {
   color: var(--verde);
+  font-weight: 700;
   flex-shrink: 0;
-  margin-top: 2px;
 }
 
 .form-box {
@@ -1469,7 +1333,7 @@ body::before {
   gap: 12px;
 }
 
-/* ── SEÇÃO FINAL: CTA ── */
+/* ── CTA FINAL ── */
 .cta-final {
   padding: 96px 0;
   border-top: 1px solid var(--border);
@@ -1505,11 +1369,6 @@ body::before {
   color: var(--txt);
   line-height: 1.04;
   margin-bottom: 18px;
-}
-
-.cta-title em {
-  font-style: normal;
-  color: var(--verde);
 }
 
 .cta-sub {
@@ -1596,7 +1455,8 @@ body::before {
   }
   .desafios-grid,
   .solucoes-grid,
-  .prv-layout,
+  .prv-pillars-grid,
+  .prova-grid,
   .form-layout {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1610,9 +1470,6 @@ body::before {
 }
 
 @media (max-width: 600px) {
-  .nav-brand-meta {
-    display: none;
-  }
   .section-light,
   .section-white,
   .section-dark,
@@ -1623,12 +1480,11 @@ body::before {
   .desafio-card,
   .solucao-card,
   .pacote-card,
-  .prv-components,
+  .prv-pillar-card,
   .prv-resultado-box,
   .form-box {
     padding: 24px 20px;
   }
-  .prv-list,
   .form-row-2,
   .processo-steps {
     grid-template-columns: 1fr;

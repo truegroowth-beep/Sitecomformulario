@@ -1,6 +1,6 @@
 /* =============================================
    TRUE GROWTH — script.js
-   Animações, navegação, pré-seleção de necessidades,
+   Animações, navegação, pré-seleção de prioridade,
    validação, Supabase e WhatsApp
    ============================================= */
 
@@ -49,7 +49,7 @@
   // ── Animação de entrada ao rolar ──
   function initScrollReveal() {
     const targets = document.querySelectorAll(
-      '.desafio-card, .solucao-card, .pacote-card, .pstep, .prv-resultado-box'
+      '.desafio-card, .solucao-card, .pacote-card, .prv-pillar-card, .pstep, .prv-resultado-box'
     );
 
     if (!('IntersectionObserver' in window) || targets.length === 0) return;
@@ -120,9 +120,9 @@
     );
   }
 
-  // ── Dropdown acessível "O que sua empresa precisa melhorar neste momento?" ──
-  function initNeedSelect() {
-    const bar = document.querySelector('.select-bar[data-name="necessidade"]');
+  // ── Dropdown acessível "Qual é sua prioridade agora?" ──
+  function initPrioritySelect() {
+    const bar = document.querySelector('.select-bar[data-name="prioridade"]');
     if (!bar) return null;
 
     const trigger = bar.querySelector('.select-bar-trigger');
@@ -141,6 +141,17 @@
       trigger.setAttribute('aria-expanded', 'true');
     }
 
+    function clearSelection() {
+      items.forEach((item) => {
+        item.classList.remove('active');
+        item.setAttribute('aria-selected', 'false');
+      });
+      label.textContent = 'Selecione uma opção';
+      hiddenInput.value = '';
+      bar.classList.remove('selected', 'is-invalid');
+      closeDropdown();
+    }
+
     function selectValue(value) {
       const match = items.find((item) => item.dataset.value === value);
       if (!match) return false;
@@ -157,6 +168,15 @@
       bar.classList.remove('is-invalid');
       closeDropdown();
       return true;
+    }
+
+    function ensureFormVisible() {
+      const fields = document.getElementById('form-fields');
+      const success = document.getElementById('form-success');
+      if (fields && success && success.classList.contains('show')) {
+        success.classList.remove('show');
+        fields.style.display = 'block';
+      }
     }
 
     trigger.addEventListener('click', (e) => {
@@ -208,23 +228,26 @@
       }
     });
 
-    // Botões de Aquisição e PRV™ pré-selecionam a necessidade correspondente
+    // Botões específicos pré-selecionam a prioridade correspondente
     document.querySelectorAll('[data-preselect]').forEach((el) => {
       el.addEventListener('click', () => {
         const value = el.getAttribute('data-preselect');
         if (value) {
           selectValue(value);
         }
-        const fields = document.getElementById('form-fields');
-        const success = document.getElementById('form-success');
-        if (fields && success && success.classList.contains('show')) {
-          success.classList.remove('show');
-          fields.style.display = 'block';
-        }
+        ensureFormVisible();
       });
     });
 
-    return { selectValue, getValue: () => hiddenInput.value.trim(), bar };
+    // Botões gerais de contato garantem nenhuma opção previamente selecionada
+    document.querySelectorAll('[data-clear-preselect="true"]').forEach((el) => {
+      el.addEventListener('click', () => {
+        clearSelection();
+        ensureFormVisible();
+      });
+    });
+
+    return { selectValue, clearSelection, getValue: () => hiddenInput.value.trim(), bar };
   }
 
   // ── Máscara e validação do WhatsApp ──
@@ -270,22 +293,22 @@
     return true;
   }
 
-  function buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, necessidade }) {
+  function buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, prioridade }) {
     const text = [
       'Olá, equipe True Growth! Acabei de enviar uma solicitação pelo site.',
       '',
       `*Nome:* ${nome}`,
       `*Empresa:* ${empresa}`,
-      `*Segmento:* ${nicho}`,
       `*WhatsApp:* ${whatsapp}`,
-      `*O que precisa melhorar:* ${necessidade}`,
+      `*Segmento:* ${nicho}`,
+      `*Prioridade:* ${prioridade}`,
     ].join('\n');
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   }
 
   // ── Inicialização do Formulário Universal ──
-  function initForm(needSelect) {
+  function initForm(prioritySelect) {
     const form = document.getElementById('lead-form');
     if (!form) return;
 
@@ -297,7 +320,7 @@
     const errorEl = document.getElementById('form-error');
     const fieldsEl = document.getElementById('form-fields');
     const successEl = document.getElementById('form-success');
-    const whatsappFallbackLink = document.getElementById('whatsapp-direct-link');
+    const whatsappDirectLink = document.getElementById('whatsapp-direct-link');
     const resetBtn = document.getElementById('btn-new-request');
 
     if (whatsappEl) {
@@ -328,17 +351,8 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
-        const hidden = needSelect?.bar?.querySelector('input[type="hidden"]');
-        const label = needSelect?.bar?.querySelector('.select-bar-label');
-        if (hidden) hidden.value = '';
-        if (label) label.textContent = 'Selecione uma opção';
-        if (needSelect?.bar) {
-          needSelect.bar.classList.remove('selected', 'open', 'is-invalid');
-          needSelect.bar.querySelectorAll('.select-bar-item').forEach((item) => {
-            item.classList.remove('active');
-            item.setAttribute('aria-selected', 'false');
-          });
-        }
+        if (prioritySelect) prioritySelect.clearSelection();
+        if (whatsappDirectLink) whatsappDirectLink.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}`);
         clearError();
         successEl.classList.remove('show');
         fieldsEl.style.display = 'block';
@@ -355,7 +369,7 @@
       const empresa = empresaEl.value.trim();
       const whatsapp = whatsappEl.value.trim();
       const nicho = nichoEl.value.trim();
-      const necessidade = needSelect ? needSelect.getValue() : '';
+      const prioridade = prioritySelect ? prioritySelect.getValue() : '';
 
       const missing = [];
       if (!nome) {
@@ -364,7 +378,7 @@
       }
       if (!empresa) {
         empresaEl.classList.add('is-invalid');
-        missing.push('Nome da empresa');
+        missing.push('Empresa');
       }
       if (!whatsapp) {
         whatsappEl.classList.add('is-invalid');
@@ -372,11 +386,11 @@
       }
       if (!nicho) {
         nichoEl.classList.add('is-invalid');
-        missing.push('Segmento da empresa');
+        missing.push('Segmento');
       }
-      if (!necessidade) {
-        if (needSelect?.bar) needSelect.bar.classList.add('is-invalid');
-        missing.push('O que sua empresa precisa melhorar neste momento?');
+      if (!prioridade) {
+        if (prioritySelect?.bar) prioritySelect.bar.classList.add('is-invalid');
+        missing.push('Qual é sua prioridade agora?');
       }
 
       if (missing.length > 0) {
@@ -395,21 +409,18 @@
       submitBtn.disabled = true;
 
       try {
-        await enviarDiagnostico({ nome, empresa, whatsapp, nicho, necessidade });
+        await enviarDiagnostico({ nome, empresa, whatsapp, nicho, prioridade });
 
-        const waUrl = buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, necessidade });
-        if (whatsappFallbackLink) {
-          whatsappFallbackLink.setAttribute('href', waUrl);
+        const waUrl = buildWhatsAppUrl({ nome, empresa, whatsapp, nicho, prioridade });
+        if (whatsappDirectLink) {
+          whatsappDirectLink.setAttribute('href', waUrl);
         }
 
         fieldsEl.style.display = 'none';
         successEl.classList.add('show');
-
-        // Abre o WhatsApp somente após confirmação do salvamento no Supabase
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
       } catch (err) {
         showError(
-          'Não foi possível registrar sua solicitação no momento. Verifique seus dados e tente novamente.'
+          'Não foi possível salvar sua solicitação no momento. Verifique seus dados e tente novamente.'
         );
       } finally {
         submitBtn.classList.remove('loading');
@@ -422,7 +433,7 @@
     initHeroParticles();
     initScrollReveal();
     initNavigation();
-    const needSelect = initNeedSelect();
-    initForm(needSelect);
+    const prioritySelect = initPrioritySelect();
+    initForm(prioritySelect);
   });
 })();
