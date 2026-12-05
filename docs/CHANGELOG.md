@@ -6,8 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Unreleased] — Branch `develop`
 
 ### Added
+- Criado `AGENTS.md` na raiz com regras permanentes de governança, preservação de código/banco, segurança, uso da branch `develop`, exigência de aprovação antes da produção e atualização contínua da documentação.
 - Criada a branch `develop` a partir do commit `f75ea4c` de `main`, mantendo `main` intacta.
-- Estrutura inicial de documentação em Markdown:
+- Estrutura completa de documentação em Markdown:
   - `README.md`
   - `docs/PROJECT.md`
   - `docs/ARCHITECTURE.md`
@@ -15,6 +16,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - `docs/CHANGELOG.md`
 - Arquivo `.gitignore` para arquivos de sistema (`.DS_Store`), editores, `.vercel`, `.env*`, `node_modules/` e logs.
 - Arquivo `vercel.json` com cabeçalhos HTTP de segurança (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
+
+### Changed
+- Padronizados `README.md`, `docs/PROJECT.md` e `docs/DEPLOYMENT.md` para evitar duplicação com `docs/ARCHITECTURE.md` e incluir identidade/posicionamento da True Growth, fluxo completo de captação, distinção de identidades (`truegroowth@gmail.com` vs `truegroowth-beep` vs `yurigonzagaweb-prog`) e procedimentos de segurança e variáveis de ambiente.
 
 ### Verified (Auditoria e Inspeção Somente Leitura — 2026-12-05)
 - **GitHub:** confirmado remoto `truegroowth-beep/Sitecomformulario` (`PUBLIC`, branch padrão `main`), histórico de 5 commits diretos e ausência de PRs ou proteção de branch visível; identificada restrição de permissão local (`yurigonzagaweb-prog` possui apenas `READ`, bloqueando `git push` com `HTTP 403`).

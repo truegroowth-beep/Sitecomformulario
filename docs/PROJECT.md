@@ -1,46 +1,65 @@
 # Visão do Projeto — True Growth PRV™️
 
-## Objetivo
+## Objetivo do Site
 
-Captar leads qualificados de empresas com faturamento mensal a partir de **R$ 100 mil/mês** interessadas na implementação do método **PRV™️ (Processo, Resultado e Vendas)** da True Growth, oferecendo um diagnóstico gratuito via formulário ou contato direto via WhatsApp.
+Landing page de conversão da **True Growth** com foco em captar leads qualificados para diagnóstico comercial gratuito do método **PRV™️ (Processo, Resultado e Vendas)**, direcionando potenciais clientes para preenchimento do formulário de diagnóstico ou contato direto via WhatsApp.
+
+## Identidade e Posicionamento da True Growth
+
+- **Posicionamento:** consultoria/implementação comercial prática ("não mandamos um PDF e sumimos"), com foco em previsibilidade de vendas baseada em método e dados — em oposição ao improviso e "achismo".
+- **Metodologia central — PRV™️:**
+  - **Processo:** CRM, funil, scripts e rotina padronizados.
+  - **Resultado:** métricas semanais medidas e registradas.
+  - **Vendas:** pipeline ativo, follow-up disciplinado e conversão previsível.
+  - **Cultura Forte:** alinhamento e treinamento contínuo da equipe comercial.
+- **Identidade visual e tom de voz:**
+  - Comunicação direta, objetiva e orientada a ROI e controle operacional.
+  - Tema escuro de alto contraste com destaque neon verde (`--bg-base: #020c07`, `--verde: #2dffaa`), tipografia display `Bebas Neue` e corpo `DM Sans`.
 
 ## Público-Alvo
 
-- Operações comerciais B2B e B2C com faturamento mensal de `100k+/mês`.
-- Empresas que precisam estruturar CRM, funil, scripts, follow-up e rotina de métricas.
+- Empresas **B2B e B2C** com operação comercial ativa e faturamento mensal de **R$ 100 mil/mês ou mais (`100k+/mês`)**.
+- Operações que já geram leads, mas perdem receita por falta de processo, follow-up, CRM estruturado ou previsibilidade de metas (posicionamento apoiado pelo indicador de `+120` operações escaladas).
 
-## Estrutura da Landing Page (`index.html`)
+## Funcionalidades Existentes (`index.html`)
 
-1. **Navegação (`.nav`):** logotipo, links âncora (`#servicos`, `#processo`, `#resultados`) e botão CTA (`#contato`).
-2. **Hero (`.hero`):** proposta de valor do método PRV™️, CTA para WhatsApp, indicadores (`+120` operações escaladas, `100k+` faturamento mínimo) e ícone 3D animado (`icone3d.png` + SVG orbital).
-3. **Faixa animada (`.ticker-band`):** destaques contínuos da metodologia.
-4. **Formulário de Diagnóstico (`#diagnostico`):** captação de leads integrada ao Supabase.
-5. **Problema (`.problema`):** 4 dores comerciais principais.
-6. **O que é PRV™️ (`.secao-3d`):** os 4 pilares (Processo, Resultado, Vendas, Cultura Forte).
-7. **Solução / Serviços (`#servicos`):** 4 frentes de entrega (Diagnóstico Cirúrgico, Estruturação de Funil e Processos, Implementação com seu Time, Controle e Otimização Contínua).
-8. **Como fazemos (`#processo`):** 4 etapas do diagnóstico à otimização.
-9. **Resultados (`#resultados`):** métricas de impacto (`+340%`, `+68%`, `3x`, `-40%`).
-10. **Depoimentos (`.depoimentos`):** 3 relatos de clientes.
-11. **FAQ (`.faq-section`):** 5 perguntas e respostas em acordeão.
-12. **CTA Final (`#contato`):** chamada final para atendimento via WhatsApp.
-13. **Rodapé (`.footer`):** copyright 2026 e links legais (*Política de Privacidade* e *Termos de Uso* atualmente em `#`).
+A página única é organizada em 13 blocos funcionais:
 
-## Regras do Formulário de Diagnóstico
+1. **Barra de navegação fixa (`.nav`):** logotipo (`logo.png`), links âncora (`#servicos`, `#processo`, `#resultados`) e botão CTA (`#contato`). *(Obs.: em telas `<= 960px`, os links ficam ocultos pelo CSS atual).*
+2. **Hero (`.hero`):** badge de qualificação (`100k+/mês`), proposta de valor do PRV™️, CTA para WhatsApp, estatísticas (`+120` e `100k+`) e composição visual com `icone3d.png` e SVG animado com partículas orbitais.
+3. **Faixa animada (`.ticker-band`):** letreiro contínuo com reforço de posicionamento e pausa no hover.
+4. **Formulário de Diagnóstico (`#diagnostico`):** captação estruturada integrada ao Supabase (detalhada abaixo).
+5. **Seção Problema (`.problema`):** 4 cards destacando perdas por improviso e ausência de follow-up.
+6. **Seção PRV™️ (`.secao-3d`):** apresentação dos 4 pilares (Processo, Resultado, Vendas, Cultura Forte) com CTA para WhatsApp.
+7. **Solução / Serviços (`#servicos`):** 4 frentes de atuação (Diagnóstico Cirúrgico, Estruturação de Funil e Processos, Implementação com seu Time, Controle e Otimização Contínua).
+8. **Etapas do Método (`#processo`):** linha do tempo em 4 passos (Diagnóstico → Estruturação → Implementação → Otimização).
+9. **Resultados (`#resultados`):** grade com 4 métricas de prova social (`+340%`, `+68%`, `3x`, `-40%`).
+10. **Depoimentos (`.depoimentos`):** 3 cards de clientes com cargo e relato.
+11. **FAQ (`.faq-section`):** acordeão interativo com 5 perguntas e respostas sobre elegibilidade, prática, equipe, prazo e acompanhamento.
+12. **CTA Final (`#contato`):** chamada final de conversão para atendimento imediato via WhatsApp.
+13. **Rodapé (`.footer`):** logotipo, aviso de direitos autorais (`© 2026 True Growth`) e links legais (*Política de Privacidade* e *Termos de Uso*, atualmente com `href="#"`).
 
-### Campos atuais (após commit `f75ea4c`)
-- `nome` (`#nome`): texto livre — obrigatório na validação client-side atual.
-- `nicho` (`#nicho`): texto livre — opcional na validação atual.
-- `whatsapp` (`#whatsapp`): texto/`tel` — obrigatório na validação atual (sem máscara ou validação de dígitos).
-- `faturamento` (`input[name="faturamento"]` via `.select-bar`): seleção única entre:
-  - `50 mil a 100 mil`
-  - `100 mil a 500 mil`
-  - `500 mil a 1 milhão`
-  - `1 milhão+`
+**Interações adicionais:** animações de entrada no scroll (`IntersectionObserver` em `script.js`) e destaque de seção ativa no menu durante a rolagem.
 
-*(Nota histórica: no commit `f75ea4c` foram removidos os campos `funcionarios`, `comercial` e `dor` do formulário e do payload enviado ao Supabase.)*
+## Formulário e Fluxo de Captação
+
+### Canais de captação
+- **Canal 1 — Formulário (`#diagnostico`):** envia o lead diretamente para a tabela `diagnosticos` no Supabase (`POST /rest/v1/diagnosticos`).
+- **Canal 2 — WhatsApp direto:** 3 botões CTA (`Hero`, `O que é PRV™️` e `CTA Final`) direcionam para `https://wa.me/5574988010822`.
+
+### Campos e fluxo do formulário
+1. O visitante preenche:
+   - `nome` (`#nome`): nome completo *(validado como obrigatório no JS)*.
+   - `nicho` (`#nicho`): segmento da empresa *(enviado como string; opcional na validação atual)*.
+   - `whatsapp` (`#whatsapp`): telefone de contato *(validado apenas como não vazio, sem máscara ou validação de DDD/dígitos)*.
+   - `faturamento` (`.select-bar` + `input[name="faturamento"]`): seleção única entre `50 mil a 100 mil`, `100 mil a 500 mil`, `500 mil a 1 milhão` e `1 milhão+` *(enviado como `null` caso não selecionado)*.
+2. Ao clicar em `#btn-submit`, o script entra em estado de carregamento (`.loading`, botão desabilitado) e envia o payload JSON `{ nome, nicho, whatsapp, faturamento }` ao Supabase.
+3. Em caso de sucesso, oculta `#form-fields` e exibe `#form-success` informando retorno em até 24h pelo WhatsApp; em caso de falha, exibe `#form-error` sugerindo contato pelo WhatsApp.
+
+*(Nota histórica: até o commit `f75ea4c`, o formulário também coletava `funcionarios`, `comercial` e `dor`, que foram removidos da interface e do payload JS.)*
 
 ## Pendências de Produto e Conformidade
 
-- Criar páginas reais de **Política de Privacidade** e **Termos de Uso** (substituindo `href="#"` no rodapé) e incluir aviso de consentimento LGPD próximo ao envio do formulário.
-- Corrigir o destino do botão *"Diagnóstico gratuito"* na navbar (atualmente aponta para `#contato` em vez de `#diagnostico`).
-- Validar obrigatoriedade de `nicho`, `faturamento` e formato mínimo de telefone no WhatsApp.
+- Criar páginas reais de **Política de Privacidade** e **Termos de Uso** e incluir aviso de consentimento LGPD no formulário.
+- Ajustar o botão *"Diagnóstico gratuito"* da navbar de `#contato` para `#diagnostico`.
+- Tornar o formulário um `<form>` semântico, com validação de telefone/WhatsApp, obrigatoriedade clara de `nicho`/`faturamento` e proteção anti-spam.

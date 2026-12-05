@@ -1,59 +1,80 @@
-# Fluxo de Deploy, Preview e Ambientes
+# Deploy, Ambientes e Integrações
 
-## Estado Atual das Integrações (Verificado em 2026-12-05)
+## 1. Repositório GitHub e Governança de Acessos
 
-### 1. GitHub
 - **Repositório:** `https://github.com/truegroowth-beep/Sitecomformulario` (`PUBLIC`)
-- **Branch de produção (`defaultBranchRef`):** `main` no commit `f75ea4c` (`Update index.html`, 2026-04-17).
-- **Branch de desenvolvimento:** `develop` criada localmente a partir de `main` (`f75ea4c`), preservando `main` integralmente.
-- **Pull Requests:** nenhum PR existente no histórico (`[]`).
-- **Proteção de branch (`main`):** consulta via API retornou `404` (não configurada ou inacessível ao perfil atual).
-- **Permissão local verificada:** o usuário autenticado no `gh` CLI (`yurigonzagaweb-prog`) possui apenas `viewerPermission: READ` no repositório `truegroowth-beep/Sitecomformulario`. Um `git push --dry-run` para `develop` falhou com `HTTP 403 (Permission denied)`.
+- **Conta Google de referência (True Growth):** `truegroowth@gmail.com` — utilizada como referência administrativa nos serviços da True Growth (GitHub, Vercel e Supabase).
+- **Distinção entre identidades e permissões:**
+  - **Propriedade no GitHub:** pertence à conta pessoal **`truegroowth-beep`** (`owner`), vinculada ao e-mail `truegroowth@gmail.com`.
+  - **Ambiente local atual:** o `gh` CLI / Git local está autenticado na conta **`yurigonzagaweb-prog`**, que possui apenas permissão `READ` (`pull: true`, `push: false`) no repositório.
+  - Ter acesso à conta Google de referência não concede escrita automática no repositório enquanto o Git local autenticar com outra conta GitHub sem permissão de colaborador.
 
-### 2. Vercel
-- **Integração ativa no GitHub:** confirmada pela presença de deployments criados por `vercel[bot]` para todos os 5 commits da `main`.
-- **URL de produção (`homepageUrl`):** `https://sitecomformulario-gold.vercel.app` (retornando `HTTP/2 200`, `server: Vercel`, `content-length: 40710`, compatível com `index.html` de `main`).
-- **Último deployment de produção:** ID `4396069701` (commit `f75ea4c`, `state: success`, `environment: Production`, `environment_url: https://sitecomformulario-8e5efpxj4-truegroowth-beeps-projects.vercel.app`).
-- **CLI local:** `vercel` não está instalada na máquina (`vercel not found`), e não há diretório `.vercel/` no workspace. Configurações internas do painel da Vercel (como *Preview Deployments* habilitados para branches e variáveis de ambiente) não puderam ser lidas diretamente via API sem acesso à conta `truegroowth-beeps-projects`.
+## 2. Estratégia de Branches
 
-### 3. Supabase
-- **Projeto:** `oyfitnieqjgujjtnhckt.supabase.co` (configurado no client-side em `index.html`).
-- **CLI local:** `supabase` não está instalada (`supabase not found`).
-- **Estado observado:** endpoint REST acessível com a chave pública, retornando `content-range: */0` em leitura `HEAD` e OpenAPI vazio (`paths: []`). Políticas RLS exatas e restrições `NOT NULL` precisam ser conferidas no painel do Supabase.
+### Branch `main` (Produção)
+- **Papel:** código estável e publicado em produção (`defaultBranchRef`).
+- **Estado atual:** preservada integralmente no commit `f75ea4c` (`Update index.html`, 2026-04-17).
+- **Regra:** nenhum commit ou `git push` deve ser feito diretamente em `main`. Toda promoção para `main` exige Pull Request após validação em Preview e aprovação explícita.
 
----
+### Branch `develop` (Desenvolvimento)
+- **Papel:** branch contínua de trabalho para evolução de código, configurações e documentação antes de ir para produção.
+- **Estado atual:** criada localmente a partir de `main` (`f75ea4c`), contendo apenas documentação, `.gitignore` e `vercel.json`, ainda pendente de envio ao remoto até a liberação de permissão `Write`.
 
-## Fluxo Obrigatório de Preview e Aprovação
+## 3. Vercel e Funcionamento dos Preview Deployments
 
-1. **Preservação da Produção (`main`):**
-   - Nunca fazer commits ou `git push` diretamente em `main`.
-   - Só realizar merge em `main` após validação da URL de Preview e **autorização explícita** do responsável.
-2. **Desenvolvimento (`develop` e branches `feat/*`):**
-   - Toda alteração de código, configuração ou conteúdo é feita em `develop` (ou sub-branch).
-   - Ao enviar `develop` para o GitHub, a integração da Vercel gera automaticamente um **Preview Deployment** com URL dedicada sem alterar `https://sitecomformulario-gold.vercel.app`.
-3. **Checklist antes de aprovar merge para `main`:**
-   - [ ] URL de Preview da Vercel carrega sem erros no console e com `HTTP 200`.
-   - [ ] Cabeçalhos de `vercel.json` ativos na resposta HTTP do Preview.
-   - [ ] Responsividade validada (desktop, tablet `<= 960px`, mobile `<= 600px`).
-   - [ ] Fluxo do formulário validado sem impactar leads reais de produção (ou com limpeza controlada do teste).
-   - [ ] `docs/CHANGELOG.md` atualizado.
+- **Integração ativa:** confirmada via API de Deployments do GitHub por meio do bot `vercel[bot]`, vinculado ao escopo `truegroowth-beeps-projects`.
+- **URL de produção atual:** `https://sitecomformulario-gold.vercel.app` (deployment `4396069701` do commit `f75ea4c`, `HTTP/2 200`, `server: Vercel`).
+- **Como os Preview Deployments funcionam:**
+  - Commits na **Production Branch** (`main`) atualizam o site publicado em produção.
+  - Commits em qualquer outra branch (como `develop` ou `feat/*`) ou em Pull Requests para `main` disparam automaticamente um **Preview Deployment** na Vercel com URL isolada, sem afetar a URL de produção.
+- **Configuração `vercel.json`:**
+  - Define cabeçalhos HTTP de segurança (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`) sem alterar roteamento nem build estático.
+- **Observação de inspeção:** `vercel` CLI não está instalada localmente (`vercel not found`) e não há pasta `.vercel/` no repositório. Configurações internas do painel da Vercel (como *Preview Deployments* habilitados para branches) devem ser conferidas pelo painel web.
 
----
+## 4. Processo de Aprovação e Publicação
 
-## Pendências para Ativar o Preview Deployment de `develop`
+```text
+[Alterações em develop] ──push──▶ [Preview Deployment na Vercel]
+                                         │
+                             Testes técnicos + avaliação do usuário
+                                         │
+                            Autorização explícita de publicação
+                                         ▼
+                        [Merge / PR para main] ──▶ [Produção Vercel]
+```
 
-Como o ambiente local possui apenas permissão `READ` no repositório `truegroowth-beep/Sitecomformulario`, o push de `develop` e a validação do Preview na Vercel ficaram pendentes das seguintes ações do proprietário:
+### Checklist obrigatório antes de aprovar merge para `main`
+- [ ] Preview URL carregando com `HTTP 200` e sem erros no console do navegador.
+- [ ] Cabeçalhos HTTP definidos em `vercel.json` presentes na resposta do Preview.
+- [ ] Responsividade validada (desktop, tablet `<= 960px`, mobile `<= 600px`).
+- [ ] Formulário validado sem gerar lixo na base de produção.
+- [ ] Documentação e `docs/CHANGELOG.md` atualizados.
 
-1. **Liberar permissão de escrita no GitHub:**
-   - No repositório `truegroowth-beep/Sitecomformulario`, adicionar `yurigonzagaweb-prog` como colaborador com permissão **Write** (ou autenticar o Git/GitHub CLI local na conta `truegroowth-beep`).
-2. **Proteger a branch `main` no GitHub:**
-   - Em *Settings → Branches → Branch protection rules*, proteger `main` exigindo Pull Request antes do merge.
-3. **Conferir na Vercel (*Settings → Git*):**
-   - Garantir que **Production Branch** está definida como `main` e **Preview Deployments** estão habilitados para todas as branches (incluindo `develop`).
-4. **Enviar `develop` após liberar acesso:**
-   ```bash
-   git push -u origin develop
-   ```
-   Em seguida, verificar na aba *Deployments* do GitHub / Vercel a URL gerada para o Preview da `develop`.
-5. **Auditar Supabase Dashboard:**
-   - Confirmar que a tabela `diagnosticos` possui RLS ativa com política exclusiva de `INSERT` para `anon` e verificar se `funcionarios`, `comercial` e `dor` permitem `NULL`.
+## 5. Integração com Supabase
+
+- **Projeto:** `oyfitnieqjgujjtnhckt.supabase.co` (`supabase` CLI não instalada localmente).
+- **Uso atual:** o front-end estático envia requisições `POST` diretamente para `/rest/v1/diagnosticos` utilizando a chave pública `SUPABASE_ANON_KEY` (`sb_publishable_...`) definida em `index.html`.
+- **Verificação somente leitura (2026-12-05):**
+  - `HEAD /rest/v1/diagnosticos?select=id` com `Prefer: count=exact` retornou `HTTP/2 200` e `content-range: */0`.
+  - `GET /rest/v1/` retornou OpenAPI vazio (`paths: []`).
+- **Ponto de atenção operacional:** como `develop` e `main` apontam atualmente para o mesmo endpoint do Supabase, qualquer envio real em um Preview Deployment gravará na mesma tabela `diagnosticos` da produção até que exista separação de ambiente/projeto de homologação.
+
+## 6. Procedimentos de Segurança e Variáveis de Ambiente
+
+- **Não exposição de segredos:**
+  - Nunca gravar chaves secretas (`service_role`, tokens de API do GitHub/Vercel, senhas ou arquivos `.env`) no repositório ou na documentação.
+  - O arquivo `.gitignore` bloqueia `.env`, `.env.*` (exceto `.env.example`) e `.vercel`.
+- **Estado atual de variáveis de ambiente:**
+  - Por ser um site estático puro sem etapa de build, não há injeção de `process.env` no código atual; `SUPABASE_URL` e a chave pública `SUPABASE_ANON_KEY` estão declaradas diretamente em `index.html`.
+  - Caso no futuro sejam adotadas Serverless/Edge Functions na Vercel (por exemplo, para proxy do formulário ou proteção anti-bot com Turnstile), quaisquer chaves privadas deverão ser cadastradas exclusivamente em **Vercel Project Settings → Environment Variables**, separadas entre os escopos **Preview** e **Production**.
+- **Requisitos de segurança no Supabase:**
+  - Manter **RLS (Row Level Security)** habilitado em `diagnosticos` permitindo à role `anon` **apenas `INSERT`** (bloqueando `SELECT`, `UPDATE` e `DELETE`).
+  - Nunca modificar RLS ou estrutura da tabela sem autorização explícita.
+
+## 7. Pendências para Ativar e Validar o Preview da `develop`
+
+1. **Liberar permissão de escrita no GitHub:** pela conta proprietária `truegroowth-beep` (referência `truegroowth@gmail.com`), adicionar `yurigonzagaweb-prog` como colaborador em *Settings → Collaborators* (ou autenticar o ambiente local com credencial autorizada).
+2. **Ativar proteção da branch `main`:** em *Settings → Branches* (ou *Rulesets*), exigir Pull Request antes do merge e bloquear force-push/exclusão.
+3. **Conferir Vercel (*Settings → Git*):** confirmar `Production Branch = main` e *Preview Deployments* habilitados para branches.
+4. **Enviar `develop` e validar o Preview:** executar `git push -u origin develop`, aguardar o deployment da Vercel e testar HTTP status, cabeçalhos e formulário.
+5. **Auditar Supabase Dashboard:** confirmar política `INSERT`-only para `anon` e verificar se `funcionarios`, `comercial` e `dor` permitem `NULL` após o commit `f75ea4c`.
