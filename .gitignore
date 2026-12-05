@@ -1,0 +1,22 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ambiente local Vercel e variáveis sensíveis
+.vercel
+.env
+.env.*
+!.env.example
+
+# Dependências e builds futuros
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
