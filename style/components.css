@@ -15,6 +15,9 @@ nav {
   padding: 10px 14px 10px 20px;
   border-radius: 999px;
 }
+nav.glass {
+  overflow: visible;
+}
 nav.glass:hover {
   transform: none;
 }
