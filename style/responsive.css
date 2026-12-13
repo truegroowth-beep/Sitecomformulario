@@ -56,8 +56,13 @@ svg {
   .burger {
     display: flex;
   }
-  .menu {
-    overflow: visible;
+  nav .menu {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(4, 16, 10, 0.99);
+    border: 1px solid var(--bd);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 60;
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
@@ -71,7 +76,7 @@ svg {
     transform: translateY(-8px);
     transition: 0.3s;
   }
-  .menu.open {
+  nav .menu.open {
     display: flex;
     opacity: 1;
     visibility: visible;
