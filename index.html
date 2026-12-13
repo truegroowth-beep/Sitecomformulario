@@ -1,644 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>True Growth | Estratégia, aquisição e crescimento empresarial</title>
+    <meta
+      name="description"
+      content="Conectamos marketing, vendas e análise de resultados para construir operações mais preparadas para crescer. Fale com a True Growth."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/index.css" />
+  </head>
+  <body>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>True Growth | Aquisição de Clientes e Estruturação Comercial</title>
-  <meta name="description"
-    content="Geramos oportunidades com anúncios e conteúdo e estruturamos seu comercial com o PRV™ para vender com previsibilidade. Fale com a True Growth." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-
-<body>
-
-  <!-- NAVEGAÇÃO -->
-  <header>
-    <nav class="nav" aria-label="Navegação principal">
-      <div class="nav-inner">
-        <a href="#inicio" class="nav-brand" aria-label="True Growth — Início">
-          <img src="logo.png" alt="True Growth" class="logo-img" width="447" height="180" />
-        </a>
-
-        <ul class="nav-links">
-          <li><a href="#desafios">Desafios</a></li>
-          <li><a href="#solucoes">Soluções</a></li>
-          <li><a href="#aquisicao">Aquisição</a></li>
-          <li><a href="#prv">PRV™</a></li>
-          <li><a href="#processo">Processo</a></li>
-          <li>
-            <a href="#formulario" class="nav-cta" data-clear-preselect="true">
-              <span>Falar com a True Growth</span>
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-                aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </li>
-        </ul>
-
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile"
-          aria-label="Abrir menu de navegação">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="nav-mobile" id="nav-mobile">
-        <a href="#desafios">Desafios</a>
-        <a href="#solucoes">Soluções</a>
-        <a href="#aquisicao">Aquisição</a>
-        <a href="#prv">PRV™</a>
-        <a href="#processo">Processo</a>
-        <a href="#formulario" class="btn-primary" data-clear-preselect="true">Falar com a True Growth</a>
+    <nav class="glass">
+      <a href="#inicio"><img src="logo.png" alt="True Growth" /></a>
+      <ul>
+        <li><a href="#atuacao">Atuação</a></li>
+        <li><a href="#prv">Método PRV™</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#diferencial">Diferencial</a></li>
+      </ul>
+      <a href="#contato" class="btn p sm nav-cta">Vamos conversar</a>
+      <button
+        class="burger"
+        id="burger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span></span><span></span>
+      </button>
+      <div class="menu glass" id="menu">
+        <a href="#atuacao">Atuação</a><a href="#prv">Método PRV™</a
+        ><a href="#processo">Como trabalhamos</a
+        ><a href="#diferencial">Diferencial</a
+        ><a href="#contato" class="btn p">Vamos conversar</a>
       </div>
     </nav>
-  </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span>True Growth · Crescimento Empresarial</span>
+    <header class="hero" id="inicio">
+      <div class="wrap">
+        <div class="pill glass rv">
+          <i></i>Estratégia, aquisição e crescimento empresarial
         </div>
-
-        <h1 class="hero-title">
-          Mais clientes chegando. Mais vendas fechando. Menos dependência de você.
+        <h1 class="rv">
+          Crescer exige mais do que <em>conquistar clientes.</em>
         </h1>
-
-        <p class="hero-sub">
-          Geramos oportunidades com anúncios e conteúdo e estruturamos seu comercial para transformá-las em vendas, com
-          previsibilidade.
+        <p class="sub rv">
+          É preciso saber atrair, converter e construir uma operação preparada
+          para crescer. A True Growth conecta estratégia de aquisição e
+          estruturação comercial para transformar oportunidades em crescimento.
         </p>
-
-        <div class="hero-levers" aria-label="Frentes de atuação">
-          <span class="hero-lever-pill">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-            Aquisição de Clientes
-          </span>
-          <span class="hero-lever-pill">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-            Estruturação Comercial (PRV™)
-          </span>
+        <div class="acts rv">
+          <a href="#contato" class="btn p">Vamos conversar →</a
+          ><a href="#atuacao" class="btn s">Conheça nossa atuação</a>
         </div>
-
-        <div class="hero-actions">
-          <a href="#desafios" class="btn-primary btn-large">
-            <span>Ver como funciona</span>
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-          <a href="#formulario" class="btn-secondary btn-large" data-clear-preselect="true">
-            Falar com a True Growth
-          </a>
-        </div>
+        <img class="icon3d rv" src="icone3d.png" alt="Símbolo True Growth" />
       </div>
+      <div class="arc"></div>
+    </header>
 
-      <div class="hero-visual">
-        <div class="icone-3d-wrap">
-          <svg class="raio-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <filter id="glow-h">
-                <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <linearGradient id="grad-raio-h" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#2dffaa" stop-opacity="0" />
-                <stop offset="50%" stop-color="#7fffda" stop-opacity="1" />
-                <stop offset="100%" stop-color="#2dffaa" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <circle cx="250" cy="250" r="220" fill="none" stroke="#2dffaa" stroke-width="0.5" stroke-opacity="0.18" />
-            <circle cx="250" cy="250" r="210" fill="none" stroke="url(#grad-raio-h)" stroke-width="2.2"
-              stroke-dasharray="120 1200" filter="url(#glow-h)" class="raio-principal" />
-            <circle cx="250" cy="250" r="210" fill="none" stroke="#2dffaa" stroke-width="1" stroke-dasharray="60 1200"
-              stroke-opacity="0.35" class="raio-sec" />
-            <circle class="hp1" r="3" fill="#2dffaa" filter="url(#glow-h)" />
-            <circle class="hp2" r="2" fill="#7fffda" filter="url(#glow-h)" />
-            <circle class="hp3" r="1.5" fill="#2dffaa" filter="url(#glow-h)" />
-          </svg>
-          <div class="icone-3d-img-wrap">
-            <img src="icone3d.png" alt="Símbolo True Growth" class="icone-3d-img" width="825" height="887" />
-          </div>
-          <div class="icone-reflexo" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAIXA (TICKER) -->
-    <div class="ticker-band" aria-hidden="true">
-      <div class="ticker-track">
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Aquisição de Clientes</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> PRV™: Previsibilidade, Receita e Validação</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Estratégia + execução</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Transforme crescimento em processo</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Aquisição de Clientes</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> PRV™: Previsibilidade, Receita e Validação</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Estratégia + execução</span>
-        <span class="ticker-item"><span class="ticker-dot">◆</span> Transforme crescimento em processo</span>
+    <div class="mq" aria-hidden="true">
+      <div>
+        <span>◆ Aquisição de clientes</span><span>◆ Estruturação comercial</span
+        ><span>◆ Método PRV™</span><span>◆ Dados e indicadores</span
+        ><span>◆ Aquisição de clientes</span
+        ><span>◆ Estruturação comercial</span><span>◆ Método PRV™</span
+        ><span>◆ Dados e indicadores</span> <span>◆ Aquisição de clientes</span
+        ><span>◆ Estruturação comercial</span><span>◆ Método PRV™</span
+        ><span>◆ Dados e indicadores</span><span>◆ Aquisição de clientes</span
+        ><span>◆ Estruturação comercial</span><span>◆ Método PRV™</span
+        ><span>◆ Dados e indicadores</span>
       </div>
     </div>
 
-    <!-- DESAFIOS (SEÇÃO CLARA) -->
-    <section class="section-light" id="desafios">
-      <div class="container">
-        <div class="desafios-header">
-          <p class="section-tag section-tag--light">O que trava o crescimento</p>
-          <h2 class="section-title section-title--dark">
-            Crescer exige mais do que vender.
+    <section id="apresentacao">
+      <div class="wrap c">
+        <p class="tag rv">Apresentação</p>
+        <h2 class="rv">
+          Crescimento não acontece por acaso. <em>É construído.</em>
+        </h2>
+        <p class="lead rv">
+          Muitas empresas investem para atrair novos clientes, mas não possuem
+          uma estrutura comercial preparada para transformar essas oportunidades
+          em vendas.
+        </p>
+        <p class="lead rv">
+          Outras têm uma boa equipe de vendas, mas enfrentam dificuldades para
+          gerar novas oportunidades de negócio.
+        </p>
+        <p class="lead rv">
+          A True Growth atua nesses dois pontos: conectando marketing, processo
+          comercial e análise de resultados para construir caminhos mais
+          consistentes de crescimento.
+        </p>
+      </div>
+    </section>
+
+    <section id="atuacao">
+      <div class="wrap">
+        <div class="c">
+          <p class="tag rv">Nossas frentes de atuação</p>
+          <h2 class="rv">
+            Duas frentes. Um objetivo: <em>fazer sua empresa crescer.</em>
           </h2>
-          <p class="section-lead section-lead--dark">
-            Bom produto e boa equipe não bastam. Na maioria das empresas, o crescimento trava em um destes quatro
-            pontos:
-          </p>
         </div>
-
-        <div class="desafios-grid">
-          <article class="desafio-card">
-            <span class="desafio-num">01 · Poucas oportunidades</span>
-            <h3>Poucas oportunidades</h3>
-            <p>O cliente certo ainda não sabe que sua empresa existe.</p>
-          </article>
-
-          <article class="desafio-card">
-            <span class="desafio-num">02 · Oportunidades desperdiçadas</span>
-            <h3>Oportunidades desperdiçadas</h3>
-            <p>O lead chega, mas ninguém responde a tempo, ninguém faz follow-up, e a venda esfria.</p>
-          </article>
-
-          <article class="desafio-card">
-            <span class="desafio-num">03 · Comercial dependente do dono</span>
-            <h3>Comercial dependente do dono</h3>
-            <p>Sem processo definido, tudo passa por você. Se você para, as vendas param.</p>
-          </article>
-
-          <article class="desafio-card">
-            <span class="desafio-num">04 · Zero previsibilidade</span>
-            <h3>Zero previsibilidade</h3>
-            <p>Você não sabe quanto vai faturar no mês que vem, nem o que está funcionando.</p>
-          </article>
-        </div>
-
-        <div class="desafios-closing">
-          <p>Cada problema pede uma solução diferente. Por isso atuamos em duas frentes.</p>
-          <a href="#solucoes" class="btn-primary">
-            <span>Ver as duas frentes</span>
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOLUÇÕES -->
-    <section class="section-surface" id="solucoes">
-      <div class="container">
-        <div class="solucoes-header">
-          <p class="section-tag">Como atuamos</p>
-          <h2 class="section-title">
-            Duas frentes. Você contrata o que sua empresa precisa.
-          </h2>
-          <p class="section-lead">
-            Algumas empresas precisam de mais oportunidades. Outras precisam aproveitar melhor as que já têm. Muitas
-            precisam das duas coisas.
-          </p>
-          <p class="solucoes-note">
-            Aquisição e PRV™ são independentes: contrate uma, a outra ou as duas. O escopo de cada projeto é definido a
-            partir do diagnóstico.
-          </p>
-        </div>
-
-        <div class="solucoes-grid">
-          <!-- Card 1: Frente 01 · Aquisição de Clientes -->
-          <article class="solucao-card solucao-card--aquisicao">
-            <div class="solucao-card-body">
-              <span class="solucao-badge">Frente 01 · Aquisição de Clientes</span>
-              <h3>Mais oportunidades, vindas das pessoas certas.</h3>
-              <p>
-                Planejamos, criamos e gerimos campanhas e conteúdo nos canais onde seu cliente está, otimizando tudo com
-                base em dados.
-              </p>
-            </div>
-            <div class="solucao-card-actions">
-              <a href="#aquisicao" class="btn-primary btn-primary--dark-surface">
-                <span>Conhecer Aquisição</span>
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a href="#formulario" class="btn-secondary btn-secondary--light" data-preselect="Atrair mais clientes">
-                Quero atrair mais clientes
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 2: Frente 02 · PRV™ -->
-          <article class="solucao-card solucao-card--prv">
-            <div class="solucao-card-body">
-              <span class="solucao-badge">Frente 02 · PRV™</span>
-              <h3>Um comercial que vende sem depender de improviso.</h3>
-              <p>
-                Organizamos processo, funil, CRM e indicadores para sua equipe converter mais e você saber exatamente
-                onde está cada venda.
-              </p>
-            </div>
-            <div class="solucao-card-actions">
-              <a href="#prv" class="btn-primary">
-                <span>Conhecer o PRV™</span>
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a href="#formulario" class="btn-secondary" data-preselect="Organizar o processo comercial">
-                Quero estruturar meu comercial
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- AQUISIÇÃO (FUNDO BRANCO) -->
-    <section class="section-white" id="aquisicao">
-      <div class="container">
-        <div class="aquisicao-header">
-          <p class="section-tag section-tag--light">Frente 01 · Aquisição de Clientes</p>
-          <h2 class="section-title section-title--dark">
-            Não basta estar em todos os canais. É preciso estar nos canais certos.
-          </h2>
-          <p class="section-lead section-lead--dark">
-            Escolhemos os canais a partir de onde seu cliente está e de como ele decide a compra: Meta Ads, Google Ads,
-            YouTube Ads, TikTok Ads e conteúdo orgânico.
-          </p>
-        </div>
-
-        <div class="pacotes-grid">
-          <article class="pacote-card">
-            <div>
-              <h3>Conteúdo Estratégico</h3>
-              <p>
-                Para quem ainda não é lembrado pelo mercado. Construímos presença e autoridade com conteúdo consistente.
-              </p>
-            </div>
-            <a href="#formulario" class="btn-secondary btn-secondary--light" data-preselect="Atrair mais clientes">
-              Quero conteúdo estratégico
-            </a>
-          </article>
-
-          <article class="pacote-card">
-            <div>
-              <h3>Performance</h3>
-              <p>
-                Para quem já tem demanda e quer escalar. Campanhas de tráfego pago com gestão e otimização contínua.
-              </p>
-            </div>
-            <a href="#formulario" class="btn-secondary btn-secondary--light"
-              data-preselect="Melhorar os resultados das campanhas">
-              Quero campanhas de performance
-            </a>
-          </article>
-
-          <article class="pacote-card pacote-card--highlight">
-            <div>
-              <h3>Aquisição Integrada</h3>
-              <p>
-                Para quem quer as duas coisas. Conteúdo, criativos e tráfego pago trabalhando juntos.
-              </p>
-            </div>
-            <a href="#formulario" class="btn-primary" data-preselect="Atrair mais clientes">
-              Quero aquisição integrada
-            </a>
-          </article>
-        </div>
-
-        <div class="section-cta-bar--light">
-          <p>Não sabe qual modalidade faz sentido? A gente te ajuda a decidir.</p>
-          <a href="#formulario" class="btn-primary btn-primary--dark-surface" data-preselect="Atrair mais clientes">
-            <span>Conversar sobre aquisição</span>
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRV™ -->
-    <section class="section-dark" id="prv">
-      <div class="container">
-        <div class="prv-header">
-          <p class="section-tag">Frente 02 · PRV™: Previsibilidade, Receita e Validação</p>
-          <h2 class="section-title">
-            Crescer sem estrutura pode custar mais caro do que crescer devagar.
-          </h2>
-          <p class="section-lead">
-            Vender mais sem processo gera retrabalho, leads perdidos e uma operação que só funciona com você presente. O
-            PRV™ estrutura seu comercial em três pilares:
-          </p>
-        </div>
-
-        <div class="prv-pillars-grid">
-          <article class="prv-pillar-card">
-            <h3>P · Previsibilidade</h3>
-            <p>Funil, metas e indicadores para você saber o que esperar do próximo mês.</p>
-          </article>
-
-          <article class="prv-pillar-card">
-            <h3>R · Receita</h3>
-            <p>Processo de vendas, scripts e follow-up para converter mais as oportunidades que você já tem.</p>
-          </article>
-
-          <article class="prv-pillar-card">
-            <h3>V · Validação</h3>
-            <p>Acompanhamento de desempenho para comprovar com dados o que funciona e corrigir o que não funciona.</p>
-          </article>
-        </div>
-
-        <div class="prv-scope-box">
-          <p class="prv-scope-label">O que pode entrar no projeto:</p>
-          <p class="prv-scope-items">
-            Diagnóstico comercial · Processo e etapas de venda · Funil · CRM · Metas e indicadores · Scripts e follow-up
-            · Rotinas de gestão · Acompanhamento de desempenho
-          </p>
-        </div>
-
-        <div class="prv-resultado-box">
-          <div class="prv-resultado-copy">
-            <p class="section-tag section-tag--light">Resultado esperado</p>
-            <h3>Mais controle. Mais clareza. Mais estrutura para crescer.</h3>
-            <p>Um comercial com processo claro, que funciona sem improviso e mostra o que está dando resultado.</p>
-          </div>
-          <a href="#formulario" class="btn-primary btn-primary--dark-surface btn-large"
-            data-preselect="Organizar o processo comercial">
-            <span>Quero estruturar meu comercial</span>
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESSO (SEÇÃO CLARA) -->
-    <section class="section-light" id="processo">
-      <div class="container">
-        <div class="processo-header">
-          <p class="section-tag section-tag--light">Como trabalhamos</p>
-          <h2 class="section-title section-title--dark">
-            Estratégia sem execução não transforma negócios.
-          </h2>
-          <p class="section-lead section-lead--dark">
-            Em qualquer frente, seguimos o mesmo princípio: entender antes de agir.
-          </p>
-        </div>
-
-        <div class="processo-steps">
-          <article class="pstep">
-            <span class="pstep-num">01 · Diagnóstico</span>
-            <h3>Diagnóstico</h3>
-            <p>Entendemos seu momento, seus objetivos e seus gargalos.</p>
-          </article>
-
-          <article class="pstep">
-            <span class="pstep-num">02 · Estratégia</span>
-            <h3>Estratégia</h3>
-            <p>Definimos o caminho certo para o problema certo.</p>
-          </article>
-
-          <article class="pstep">
-            <span class="pstep-num">03 · Implementação</span>
-            <h3>Implementação</h3>
-            <p>Colocamos em prática. Não entregamos só um plano.</p>
-          </article>
-
-          <article class="pstep">
-            <span class="pstep-num">04 · Acompanhamento</span>
-            <h3>Acompanhamento</h3>
-            <p>Medimos, ajustamos e melhoramos continuamente.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROVA (SEÇÃO NOVA — oculta na versão pública até preenchimento dos dados reais) -->
-    <!-- Para publicar esta seção: substitua os placeholders abaixo por dados reais e remova o atributo hidden -->
-    <section class="section-dark" id="resultados" hidden>
-      <div class="container">
-        <p class="section-tag">Resultados</p>
-        <h2 class="section-title">O que já construímos com nossos clientes.</h2>
-
-        <div class="prova-grid">
-          <article class="prova-card" hidden>
-            <p class="prova-label">Case 1</p>
-            <p class="prova-text">[Segmento do cliente]: [resultado em número] em [prazo].</p>
-          </article>
-
-          <article class="prova-card" hidden>
-            <p class="prova-label">Case 2</p>
-            <p class="prova-text">[Segmento do cliente]: [resultado em número] em [prazo].</p>
-          </article>
-
-          <article class="prova-card" hidden>
-            <p class="prova-label">Depoimento</p>
-            <p class="prova-text">"[Frase curta do cliente]" ([Nome], [Cargo], [Empresa])</p>
-          </article>
-
-          <article class="prova-card" hidden>
-            <p class="prova-label">Quem está por trás</p>
-            <p class="prova-text">[Seu nome], [1 ou 2 frases sobre sua experiência e por que criou a True Growth].</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORMULÁRIO -->
-    <section class="section-surface" id="formulario">
-      <div class="container">
-        <div class="form-layout">
-          <div class="form-left-col">
-            <p class="section-tag">Entender antes de oferecer</p>
-            <h2 class="section-title">
-              O que sua empresa precisa melhorar agora?
-            </h2>
-            <p class="form-left-sub">
-              Leva menos de 1 minuto. Analisamos seu caso e continuamos a conversa pelo WhatsApp.
+        <div class="two">
+          <article class="glass card rv">
+            <span class="n">01 — Aquisição de clientes</span>
+            <h3>Mais oportunidades para o seu negócio.</h3>
+            <p>
+              Aproximamos sua empresa dos clientes certos, ampliamos sua
+              presença no mercado e geramos novas oportunidades comerciais, com
+              planejamento, campanhas de tráfego pago e análise de desempenho.
             </p>
-            <div class="form-left-items">
-              <div class="form-left-item">
-                <span class="form-check" aria-hidden="true">✓</span>
-                <span>Sem compromisso.</span>
+            <ul>
+              <li>Estratégia de aquisição de clientes</li>
+              <li>Gestão de campanhas de anúncios</li>
+              <li>Planejamento de marketing</li>
+              <li>Análise de desempenho e resultados</li>
+            </ul>
+            <a
+              href="#contato"
+              data-p="Preciso atrair mais clientes."
+              class="btn p"
+              >Quero atrair mais clientes</a
+            >
+          </article>
+          <article class="glass card rv">
+            <span class="n">02 — Estruturação comercial</span>
+            <h3>Mais organização para transformar oportunidades em vendas.</h3>
+            <p>
+              Atrair clientes é apenas parte do processo. Analisamos o processo
+              de vendas, identificamos gargalos e estruturamos rotinas e
+              indicadores para melhorar a eficiência comercial.
+            </p>
+            <ul>
+              <li>Diagnóstico do processo comercial</li>
+              <li>Organização do funil de vendas</li>
+              <li>Estruturação de processos e rotinas</li>
+              <li>Análise de atendimento e conversão</li>
+              <li>Indicadores e acompanhamento de desempenho</li>
+            </ul>
+            <a
+              href="#contato"
+              data-p="Preciso organizar meu processo comercial."
+              class="btn p"
+              >Quero melhorar minhas vendas</a
+            >
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prv">
+      <div class="wrap">
+        <div class="prv">
+          <div>
+            <p class="tag rv">Método PRV™</p>
+            <h2 class="rv">Crescimento precisa de <em>direção.</em></h2>
+            <p class="lead rv">
+              O PRV™ é a metodologia da True Growth para analisar e desenvolver
+              a operação comercial de uma empresa a partir de três pilares.
+            </p>
+            <div class="pil">
+              <div class="glass rv">
+                <b>P</b>
+                <div>
+                  <h4>Previsibilidade</h4>
+                  <p>
+                    Entender de onde vêm as oportunidades, como avançam no
+                    processo comercial e quais indicadores acompanham o
+                    desempenho.
+                  </p>
+                </div>
               </div>
-              <div class="form-left-item">
-                <span class="form-check" aria-hidden="true">✓</span>
-                <span>Não sabe qual frente escolher? Tudo bem, o diagnóstico serve para isso.</span>
+              <div class="glass rv">
+                <b>R</b>
+                <div>
+                  <h4>Receita</h4>
+                  <p>
+                    Identificar melhorias na conversão, no atendimento e no
+                    processo de vendas, aproveitando melhor cada oportunidade.
+                  </p>
+                </div>
               </div>
-              <!-- Preencher [X horas úteis] com SLA real e remover o atributo hidden quando definido -->
-              <div class="form-left-item" hidden>
-                <span class="form-check" aria-hidden="true">✓</span>
-                <span>Retornamos em até [X horas úteis].</span>
+              <div class="glass rv">
+                <b>V</b>
+                <div>
+                  <h4>Validação</h4>
+                  <p>
+                    Acompanhar dados e indicadores para avaliar o que funciona,
+                    identificar falhas e orientar as próximas decisões.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="form-box">
-            <form id="lead-form" novalidate>
-              <div id="form-fields">
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label class="form-label" for="nome">Nome*</label>
-                    <input class="form-input" type="text" id="nome" name="nome" placeholder="Seu nome"
-                      autocomplete="name" required />
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" for="empresa">Empresa*</label>
-                    <input class="form-input" type="text" id="empresa" name="empresa" placeholder="Nome da sua empresa"
-                      autocomplete="organization" required />
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label class="form-label" for="whatsapp">WhatsApp*</label>
-                    <input class="form-input" type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999"
-                      autocomplete="tel" inputmode="tel" required />
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" for="nicho">Segmento*</label>
-                    <input class="form-input" type="text" id="nicho" name="nicho" placeholder="Segmento da sua empresa"
-                      required />
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" id="label-prioridade" for="prioridade-trigger">Qual é sua prioridade
-                    agora?*</label>
-                  <div class="select-bar" data-name="prioridade">
-                    <button type="button" id="prioridade-trigger" class="select-bar-trigger" aria-haspopup="listbox"
-                      aria-expanded="false" aria-labelledby="label-prioridade prioridade-label">
-                      <span class="select-bar-label" id="prioridade-label">Selecione uma opção</span>
-                      <svg class="select-bar-arrow" width="15" height="15" fill="none" stroke="currentColor"
-                        stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </button>
-                    <div class="select-bar-options" role="listbox" aria-labelledby="label-prioridade">
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Atrair mais clientes">Atrair mais clientes</button>
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Melhorar os resultados das campanhas">Melhorar os resultados das campanhas</button>
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Organizar o processo comercial">Organizar o processo comercial</button>
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Converter mais vendas">Converter mais vendas</button>
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Ter mais controle e previsibilidade">Ter mais controle e previsibilidade</button>
-                      <button type="button" class="select-bar-item" role="option" aria-selected="false"
-                        data-value="Ainda não sei, quero um diagnóstico">Ainda não sei, quero um diagnóstico</button>
-                    </div>
-                    <input type="hidden" id="prioridade-input" name="prioridade" />
-                  </div>
-                </div>
-
-                <button class="form-submit btn-primary" id="btn-submit" type="submit">
-                  <span class="spinner" aria-hidden="true"></span>
-                  <span class="btn-label">Enviar e continuar no WhatsApp</span>
-                </button>
-
-                <div class="form-error-msg" id="form-error" role="alert" aria-live="polite"></div>
+          <div>
+            <div class="glass viz rv" id="viz">
+              <small>Ilustração · evolução da operação</small>
+              <div class="bars">
+                <i style="--h: 28%"></i><i style="--h: 40%"></i
+                ><i style="--h: 36%"></i><i style="--h: 58%"></i
+                ><i style="--h: 70%"></i><i style="--h: 84%"></i
+                ><i style="--h: 100%"></i>
               </div>
-
-              <div class="form-success" id="form-success" aria-live="polite">
-                <div class="form-success-badge" aria-hidden="true">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                </div>
-                <h3>Solicitação recebida!</h3>
-                <p>Clique abaixo para continuar a conversa com nossa equipe no WhatsApp.</p>
-                <div class="form-success-actions">
-                  <a id="whatsapp-direct-link" href="https://wa.me/5574988010822" target="_blank"
-                    rel="noopener noreferrer" class="btn-primary">
-                    Continuar no WhatsApp
-                  </a>
-                  <button type="button" class="btn-secondary" id="btn-new-request">
-                    Enviar outra solicitação
-                  </button>
-                </div>
-              </div>
-            </form>
+              <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+                <path
+                  d="M0 52 C40 50 60 36 100 38 S170 20 210 18 S270 6 300 4"
+                />
+              </svg>
+            </div>
+            <div class="glass res rv">
+              <b>Resultado esperado:</b> uma operação mais organizada,
+              acompanhada por indicadores e preparada para evoluir.
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA FINAL -->
-    <section class="cta-final" id="contato">
-      <div class="container">
-        <div class="cta-box">
-          <p class="section-tag">Próximo passo</p>
-          <h2 class="cta-title">O próximo passo do seu crescimento começa com uma conversa.</h2>
-          <p class="cta-sub">
-            Mais oportunidades ou um comercial mais eficiente: vamos entender o que sua empresa precisa.
-          </p>
-          <a href="#formulario" class="btn-primary btn-large" data-clear-preselect="true">
-            <span>Vamos conversar</span>
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
+    <section id="processo">
+      <div class="wrap c">
+        <p class="tag rv">Como trabalhamos</p>
+        <h2 class="rv">Estratégia com <em>execução e acompanhamento.</em></h2>
+        <div class="steps">
+          <div class="glass step rv">
+            <div class="num">1</div>
+            <h3>Diagnóstico</h3>
+            <p>
+              Conhecemos a empresa, entendemos seus desafios e analisamos o
+              cenário atual.
+            </p>
+          </div>
+          <div class="glass step rv">
+            <div class="num">2</div>
+            <h3>Planejamento</h3>
+            <p>
+              Definimos prioridades, estratégias e ações de acordo com os
+              objetivos do negócio.
+            </p>
+          </div>
+          <div class="glass step rv">
+            <div class="num">3</div>
+            <h3>Implementação</h3>
+            <p>
+              Colocamos as estratégias em prática, respeitando a realidade e a
+              estrutura da empresa.
+            </p>
+          </div>
+          <div class="glass step rv">
+            <div class="num">4</div>
+            <h3>Análise e evolução</h3>
+            <p>
+              Acompanhamos os indicadores, avaliamos resultados e identificamos
+              melhorias.
+            </p>
+          </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- RODAPÉ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo.png" alt="True Growth" class="logo-img" width="447" height="180" />
-        <p class="footer-copy">© 2026 True Growth · Crescimento Empresarial. Transforme crescimento em processo.</p>
+    <section id="diferencial">
+      <div class="wrap">
+        <div class="glass diff rv">
+          <p class="tag" style="justify-content: center">Diferencial</p>
+          <h2>Não olhamos apenas para <em>uma parte do negócio.</em></h2>
+          <p>
+            Marketing e vendas precisam trabalhar na mesma direção. Por isso,
+            nossa atuação considera o caminho completo: do primeiro contato do
+            potencial cliente até o atendimento e a conversão.
+          </p>
+          <p>
+            Mais do que executar ações isoladas, buscamos entender o que está
+            acontecendo, identificar onde estão as oportunidades e orientar
+            decisões com base em dados.
+          </p>
+        </div>
       </div>
-      <nav class="footer-links" aria-label="Links do rodapé">
-        <a href="#desafios">Desafios</a>
-        <a href="#solucoes">Soluções</a>
-        <a href="#aquisicao">Aquisição</a>
-        <a href="#prv">PRV™</a>
-        <a href="#processo">Processo</a>
-        <a href="#formulario" data-clear-preselect="true">Contato</a>
-      </nav>
-    </div>
-  </footer>
+    </section>
 
-  <script src="script.js" defer></script>
-</body>
+    <section id="contato">
+      <div class="wrap">
+        <div class="fl">
+          <div>
+            <p class="tag rv">Sua empresa está preparada para crescer?</p>
+            <h2 class="rv">Vamos falar sobre <em>sua empresa?</em></h2>
+            <p class="lead rv">
+              Se você busca atrair mais clientes, melhorar seu processo
+              comercial ou entender o que impede sua empresa de avançar, podemos
+              começar por uma conversa. Vamos entender seu cenário e identificar
+              onde existem oportunidades de crescimento.
+            </p>
+          </div>
+          <form class="glass form rv" id="f" novalidate>
+            <div class="row">
+              <div>
+                <label for="nome">Seu nome*</label
+                ><input id="nome" autocomplete="name" placeholder="Seu nome" />
+              </div>
+              <div>
+                <label for="emp">Nome da empresa*</label
+                ><input
+                  id="emp"
+                  autocomplete="organization"
+                  placeholder="Sua empresa"
+                />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="wa">WhatsApp*</label
+                ><input
+                  id="wa"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="(11) 99999-9999"
+                />
+              </div>
+              <div>
+                <label for="seg">Segmento de atuação*</label
+                ><input id="seg" placeholder="Seu segmento" />
+              </div>
+            </div>
+            <label for="des">Qual é seu principal desafio atualmente?*</label>
+            <select id="des">
+              <option value="">Selecione uma opção</option>
+              <option>Preciso atrair mais clientes.</option>
+              <option>
+                Tenho oportunidades, mas poucas vendas são concluídas.
+              </option>
+              <option>Preciso organizar meu processo comercial.</option>
+              <option>
+                Quero entender melhor os resultados da minha empresa.
+              </option>
+              <option>Busco melhorar meu crescimento como um todo.</option>
+            </select>
+            <button
+              class="btn p"
+              style="width: 100%; justify-content: center"
+              type="submit"
+            >
+              Enviar e iniciar conversa
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
 
+    <footer>
+      <div class="wrap">
+        <div>
+          <img src="logo.png" alt="True Growth" />
+          <p>
+            Conectamos marketing, vendas e análise de resultados para construir
+            operações mais preparadas para crescer.
+          </p>
+          <p style="margin-top: 10px; opacity: 0.7">
+            © True Growth. Todos os direitos reservados.
+          </p>
+        </div>
+        <div class="lk">
+          <a href="#inicio">Início</a
+          ><a href="#atuacao">Aquisição de Clientes</a
+          ><a href="#atuacao">Estruturação Comercial</a
+          ><a href="#prv">Método PRV™</a><a href="#contato">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
 </html>

@@ -1,0 +1,70 @@
+/* Navegação e botões */
+/* nav */
+nav {
+  overflow: visible;
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(1080px, calc(100% - 28px));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 10px 20px;
+  border-radius: 999px;
+}
+nav.glass:hover {
+  transform: none;
+}
+nav img {
+  height: 30px;
+  width: auto;
+}
+nav ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--m);
+}
+nav ul a:hover {
+  color: var(--g);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.3s;
+}
+.btn.p {
+  background: linear-gradient(135deg, var(--g), var(--g2));
+  color: #02150c;
+  box-shadow: 0 8px 30px rgba(45, 255, 170, 0.25);
+}
+.btn.p:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(45, 255, 170, 0.45);
+}
+.btn.s {
+  background: var(--glass);
+  border-color: var(--bd);
+  color: var(--t);
+  backdrop-filter: blur(12px);
+}
+.btn.s:hover {
+  border-color: var(--g);
+  color: var(--g);
+}
+.btn.sm {
+  padding: 9px 18px;
+  font-size: 13px;
+}

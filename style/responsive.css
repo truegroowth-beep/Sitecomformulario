@@ -1,0 +1,240 @@
+/* Responsivo: tablet, celular e acessibilidade */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+.burger,
+.menu {
+  display: none;
+}
+.burger {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: var(--glass);
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.burger span {
+  width: 18px;
+  height: 2px;
+  background: var(--t);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.burger[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.burger[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Notebooks pequenos / tablets paisagem */
+@media (max-width: 1100px) {
+  .prv {
+    gap: 32px;
+  }
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps::before {
+    display: none;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  nav ul,
+  .nav-cta {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+  .menu {
+    overflow: visible;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: 0.3s;
+  }
+  .menu.open {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .menu a:not(.btn) {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--bd);
+    color: var(--m);
+  }
+  .menu .btn {
+    margin-top: 10px;
+    justify-content: center;
+  }
+  .two,
+  .prv,
+  .fl,
+  footer .wrap {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  footer .lk {
+    justify-content: flex-start;
+  }
+  section {
+    padding: 80px 0;
+  }
+  .hero {
+    padding: 120px 0 130px;
+  }
+  .arc {
+    width: 220vw;
+    height: 520px;
+    bottom: -330px;
+  }
+  .diff {
+    padding: 40px 24px;
+  }
+  .pil .glass:hover,
+  .glass:hover {
+    transform: none;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  nav {
+    top: 10px;
+    padding: 8px 10px 8px 16px;
+  }
+  nav img {
+    height: 26px;
+  }
+  h1 {
+    font-size: clamp(30px, 8.6vw, 42px);
+  }
+  h2 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+  .sub,
+  .lead {
+    font-size: 16px;
+  }
+  .pill {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 7px 12px;
+    text-align: left;
+  }
+  .acts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .acts .btn,
+  .card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 28px 22px;
+  }
+  .card h3 {
+    font-size: 21px;
+  }
+  .form {
+    padding: 24px 18px;
+  }
+  .viz {
+    padding: 22px 18px;
+  }
+  .bars {
+    height: 160px;
+    gap: 8px;
+  }
+  .pil .glass {
+    padding: 18px;
+    gap: 14px;
+  }
+  .pil b {
+    font-size: 30px;
+  }
+  .mq span {
+    padding: 0 22px;
+  }
+  .orb {
+    filter: blur(80px);
+  }
+  input,
+  select {
+    font-size: 16px;
+  } /* evita zoom automático no iOS */
+}
+
+@media (max-width: 360px) {
+  .pill {
+    display: none;
+  }
+}
+
+/* Telas muito largas */
+@media (min-width: 1600px) {
+  .wrap {
+    max-width: 1280px;
+  }
+  body {
+    font-size: 17px;
+  }
+}
+
+/* Dispositivos sem mouse: sem hover preso */
+@media (hover: none) {
+  .glass:hover {
+    transform: none;
+    border-color: var(--bd);
+  }
+  .glass:hover::before {
+    opacity: 0;
+  }
+}
+
+/* Acessibilidade: reduzir movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .bars i {
+    height: var(--h);
+  }
+  .viz path {
+    stroke-dashoffset: 0;
+  }
+}
