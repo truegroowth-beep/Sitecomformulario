@@ -21,7 +21,7 @@ document.querySelectorAll(".glass").forEach((c) =>
     c.style.setProperty("--y", e.clientY - r.top + "px");
   }),
 );
-// pré-seleciona desafio pelos botões das frentes
+// pré-seleciona objetivo pelos botões das frentes
 const des = document.getElementById("des");
 document.querySelectorAll("[data-p]").forEach((a) =>
   a.addEventListener("click", () => {
@@ -42,7 +42,7 @@ document.getElementById("f").addEventListener("submit", (e) => {
     if (bad) ok = false;
   });
   if (!ok) return;
-  const t = `Olá! Sou ${v.nome}, da empresa ${v.emp} (${v.seg}).\nPrincipal desafio: ${v.des}\nWhatsApp: ${v.wa}`;
+  const t = `Olá! Sou ${v.nome}, da empresa ${v.emp} (${v.seg}).\nObjetivo: ${v.des}\nWhatsApp: ${v.wa}`;
   window.open(
     "https://wa.me/5574988010822?text=" + encodeURIComponent(t),
     "_blank",

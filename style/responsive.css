@@ -45,6 +45,17 @@ svg {
   .steps::before {
     display: none;
   }
+  .step:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .three {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    margin-inline: auto;
+  }
 }
 
 /* Tablets */
